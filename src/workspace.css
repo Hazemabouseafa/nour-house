@@ -1,0 +1,396 @@
+/* The same navigation, typography and surface colours for all four roles. */
+.office[data-role] {
+  --page: light-dark(#f7f5f0, #021330);
+  --panel: light-dark(#fff, #0b2245);
+  --soft: light-dark(#f5f2ed, #061b3c);
+  --line: light-dark(#dedcd6, #273e5d);
+  --text: light-dark(#0b203e, #fffaf1);
+  --subtle: light-dark(#516071, #bac9df);
+  --tint: light-dark(#f2e9d8, #163459);
+  --gold: light-dark(#774b0c, #ffd48b);
+  --accent: var(--gold);
+  --action: light-dark(#051c3d, #ffd48b);
+  --on-action: light-dark(#fffbf2, #021330);
+  --btn: light-dark(#fbfaf7, #112a4c);
+  --shell: light-dark(#fff, #071b3b);
+  background: var(--page);
+  color: var(--text);
+  font: 400 15px/1.66 var(--ui);
+  font-variant-numeric: tabular-nums;
+}
+.office[data-role] aside,
+.office[data-role] .officebar {
+  background: var(--shell);
+  color: var(--text);
+  border-color: var(--line);
+}
+.office[data-role] .brandrow {
+  padding-inline: 0;
+  min-height: 69px;
+}
+.office[data-role] .officebrand {
+  --brand-width: min(100%, 193px);
+  width: 193px;
+  max-width: 100%;
+}
+.office[data-role] .officebrand .nh-brand {
+  width: 100%;
+}
+.office[data-role] .sidelinks {
+  gap: 4px;
+}
+.office[data-role] .sidelinks :is(a, button) {
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 500;
+  min-height: 44px;
+  color: var(--text);
+}
+.office[data-role] .sidelinks :is(a, button):not([aria-current]):hover {
+  background: var(--page);
+  color: var(--accent);
+}
+.office[data-role] .sidelinks a[aria-current] {
+  background: light-dark(#f5eddd, #142f53);
+  color: var(--gold);
+  box-shadow: inset -3px 0 var(--gold);
+  font-weight: 600;
+}
+.office[data-role] .sidelinks strong {
+  min-width: 25px;
+  border: 0;
+  color: var(--text);
+  background: var(--page);
+  font-size: 13px;
+}
+.office[data-role] .sidelinks a[aria-current] strong {
+  color: var(--gold);
+}
+.office[data-role] .sidelinks .groupLabel {
+  color: var(--subtle);
+  font-size: 13px;
+  font-weight: 400;
+  padding-top: 15px;
+}
+.office[data-role] .officebar {
+  padding-inline: clamp(18px, 2.6vw, 50px);
+  border-bottom: 1px solid var(--line);
+}
+.office[data-role] .officebar form {
+  background: var(--page);
+  border-radius: 8px;
+}
+.office[data-role] .officebar form input {
+  background: transparent;
+  font-size: 16px;
+}
+.office[data-role] .who b {
+  font-weight: 600;
+  font-size: 15px;
+}
+.office[data-role] .who small {
+  font-size: 13px;
+}
+.office[data-role] .officebar .initial {
+  background: var(--tint);
+  color: var(--accent);
+  font-weight: 600;
+  border: 0;
+}
+.office[data-role] .desk .deskTitle h1 {
+  font: 560 clamp(23px, 2vw, 32px)/1.62 var(--display);
+  margin: 0;
+}
+.office[data-role] .desk .deskTitle .primary {
+  font: 600 15px/1.6 var(--ui);
+  border-radius: 7px;
+}
+.office[data-role] .desk .deskTitle span {
+  font-weight: 400;
+  color: var(--subtle);
+}
+.office[data-role] .desk .pathNav,
+.office[data-role] .desk .visitBack {
+  font-size: 14px;
+}
+.office[data-role] .desk :is(.workTabs, .opTabs, .sectionTabs) :is(a, button) {
+  font-weight: 500;
+}
+.office[data-role] .desk :is(.workTabs, .opTabs, .sectionTabs) [aria-current] {
+  font-weight: 600;
+}
+.office[data-role] .desk .workTabs a {
+  font-size: 16px;
+}
+.office[data-role] .desk .quickAdmin a,
+.office[data-role] .desk .account .tools button,
+.office[data-role] .desk .studioBar .primary {
+  border-radius: 7px;
+  font-weight: 500;
+}
+.office[data-role]
+  .desk
+  :is(
+    .report,
+    .dataGrid,
+    .overview a,
+    .paper,
+    .conversation,
+    .reviewSheet,
+    .block,
+    .ownedUnit,
+    .dealEntry,
+    .studio
+  ) {
+  border-radius: 11px;
+}
+.office[data-role] .desk .overview {
+  gap: 12px;
+}
+.office[data-role] .desk .overview a {
+  gap: 8px;
+  border-color: var(--line);
+  padding: 17px;
+}
+.office[data-role] .desk .overview a > span {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--subtle);
+}
+.office[data-role] .desk .overview a > span svg {
+  background: transparent;
+  color: var(--metric);
+  padding: 0;
+  width: 21px;
+  height: 21px;
+  border-radius: 0;
+}
+.office[data-role] .desk .overview a > strong {
+  font: 590 clamp(20px, 1.65vw, 31px)/1.55 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.office[data-role] .desk .overview a > svg {
+  top: 20px;
+  left: 14px;
+}
+.office[data-role] .desk .report h2 {
+  font-size: 16px;
+  font-weight: 560;
+}
+.office[data-role] .desk .report .legend a,
+.office[data-role] .desk .report .priority b {
+  font-size: 14px;
+}
+.office[data-role] .desk .report .legend {
+  scrollbar-color: var(--line) transparent;
+  scrollbar-width: thin;
+}
+.office[data-role] .desk .opRow .field-title b {
+  font-size: 15px;
+  font-weight: 600;
+}
+.office[data-role] .desk .opRow :is(.field-price, .field-title) {
+  font-variant-numeric: tabular-nums;
+}
+.office[data-role] .desk .dataGrid .opRow:hover,
+.office[data-role] .desk .ledger.linkedRow:hover {
+  background: var(--soft);
+}
+.office[data-role] .desk .account :is(input, textarea, select) {
+  border-radius: 7px;
+}
+.office[data-role] .desk .account label {
+  font-weight: 500;
+}
+.office[data-role] .desk .account :is(h2, h3) {
+  font-weight: 550;
+  line-height: 1.75;
+}
+.office[data-role] .desk .account .primary {
+  border-radius: 7px;
+  font-weight: 600;
+}
+.office[data-role] .desk .lane {
+  border-radius: 12px;
+  background: light-dark(#efede7, #04102a);
+  border-color: var(--line);
+}
+.office[data-role] .lane .ticket {
+  border-radius: 8px;
+  box-shadow: none;
+  transition: border-color 0.24s;
+}
+.office[data-role] .lane .ticket:is(:hover, :focus-within) {
+  border-color: var(--stage);
+}
+.office[data-role] .lane h2 {
+  font-weight: 550;
+  font-size: 15px;
+}
+.office[data-role] .ticketBody h3 {
+  font-size: 14px;
+  font-weight: 530;
+  line-height: 1.7;
+}
+.office[data-role] .ticketPhoto img {
+  transition: transform 0.6s cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+.office[data-role] .ticketPhoto {
+  overflow: hidden;
+}
+.office[data-role] .ticketTop:hover img {
+  transform: scale(1.04);
+}
+.office[data-role] .conversation .thread {
+  background: var(--soft);
+}
+.office[data-role] .conversation .thread .bubble {
+  background: var(--panel);
+  border-color: var(--line);
+}
+.office[data-role] .conversation .thread .mine .bubble {
+  background: var(--tint);
+}
+.office[data-role] .conversation .thread .bubble p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text);
+}
+.office[data-role] .desk .conversation .chatHeading h2 {
+  font-size: 16px;
+}
+.office[data-role] .desk :is(.quickAdmin a, .ownerLink, .primary):active {
+  transform: translateY(1px);
+}
+.office[data-role] .serviceHub > .paper {
+  --service-pad: clamp(14px, 1.9vw, 25px);
+  padding: 0;
+  overflow: hidden;
+}
+.office[data-role] .serviceHub .paper h3 {
+  padding: var(--service-pad) var(--service-pad) 0;
+}
+.office[data-role] .serviceHub .paper :is(.findrow, .serviceRow) {
+  padding: 14px var(--service-pad);
+}
+.office[data-role] .serviceHub .paper > .serviceHint {
+  padding-inline: var(--service-pad);
+}
+.office[data-role] .serviceHub .serviceRow small {
+  margin: 0;
+  font-size: 14px;
+}
+.office[data-role] .serviceHub .serviceRow strong {
+  font-size: 17px;
+  font-weight: 600;
+}
+.office[data-role] .serviceHub .serviceRow > div:nth-child(2) {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  font-size: 14px;
+}
+.office[data-role] .serviceHub .serviceRow > svg {
+  color: var(--accent);
+}
+.office[data-role] .serviceHub .serviceRow:focus-visible {
+  outline-offset: -3px;
+}
+@media (min-width: 1051px) {
+  .office[data-role] .brandrow {
+    justify-content: center;
+    height: 80px;
+  }
+  .office[data-role] .desk {
+    padding-inline: 2.65%;
+  }
+  .office[data-role] .desk .deskTitle {
+    margin: 2px 0 21px;
+  }
+  .office[data-role] .desk .quickAdmin a {
+    font-size: 14px;
+  }
+}
+@media (max-width: 1050px) {
+  .office[data-role] .officebrand {
+    width: 166px;
+  }
+  .office[data-role] .brandrow {
+    min-height: 64px;
+  }
+  .office[data-role] .officebar {
+    padding-inline: 3.5%;
+  }
+  .office[data-role] .desk .deskTitle h1 {
+    font-size: 22px;
+  }
+  .office[data-role] .sidelinks :is(a, button) {
+    font-size: 14px;
+  }
+}
+@media (max-width: 800px) {
+  .office[data-role] .desk .overview {
+    gap: 9px;
+  }
+  .office[data-role] .desk .overview a {
+    padding: 11px;
+    gap: 6px;
+  }
+  .office[data-role] .desk .overview a > span {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .office[data-role] .desk .overview a > span svg {
+    width: 18px;
+    height: 18px;
+  }
+  .office[data-role] .desk .overview a > strong {
+    font-size: 17px;
+  }
+  .office[data-role] .desk .deskTitle .primary {
+    font-size: 14px;
+    min-height: 42px;
+    padding-inline: 12px;
+  }
+  .office[data-role] .desk .deskTitle h1 {
+    font-size: clamp(18px, 4.95vw, 22px);
+  }
+  .office[data-role] .desk .workTabs a {
+    font-size: 14px;
+  }
+  .office[data-role] .desk :is(input, textarea) {
+    font-size: 16px;
+  }
+  .office[data-role] .desk .report .legend a {
+    font-size: 13px;
+  }
+  .office[data-role] .desk .report h2 {
+    font-size: 15px;
+  }
+  .office[data-role] .desk .report .priority b {
+    font-size: 14px;
+  }
+  .office[data-role] .conversation .thread .bubble p {
+    font-size: 15px;
+  }
+  .office[data-role] .sidelinks :is(a, button) {
+    overflow-wrap: anywhere;
+  }
+  .office[data-role] .desk .account .tools button {
+    white-space: normal;
+  }
+}
+@media (max-width: 360px) {
+  .office[data-role] .desk .overview a > span {
+    font-size: 13px;
+  }
+  .office[data-role] .desk .deskTitle .primary {
+    font-size: 13px;
+    padding-inline: 9px;
+  }
+  .office[data-role] .sidelinks :is(a, button) {
+    font-size: 13px;
+  }
+  .office[data-role] .desk .workTabs a {
+    font-size: 13px;
+  }
+}

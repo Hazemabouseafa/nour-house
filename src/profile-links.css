@@ -1,0 +1,97 @@
+.office .linkedRow {
+  position: relative;
+  isolation: isolate;
+}
+.office .linkedRow > .recordPrimary {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 0;
+  background: none;
+  border: 0;
+  outline-offset: -3px;
+  border-radius: inherit;
+}
+.office .profileName,
+.office .pipeline .profileName,
+.office .account .profileName {
+  position: relative;
+  z-index: 2;
+  display: inline;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 3px;
+  font: inherit;
+  font-weight: 650;
+  line-height: inherit;
+  text-underline-offset: 4px;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 42%, transparent);
+  color: var(--accent);
+  overflow-wrap: anywhere;
+  white-space: normal;
+  cursor: pointer;
+}
+.office .profileName:hover,
+.office .profileName:focus-visible {
+  color: var(--text);
+  text-decoration-color: currentColor;
+}
+.office .profileName:focus-visible,
+.office .recordPrimary:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.office .partyLinks {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px 22px;
+  line-height: 2;
+  font-size: 13px;
+  color: var(--subtle);
+}
+.office .partyLinks span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.office .conversation .partyLinks {
+  padding: 9px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.office .partyLinks .profileName {
+  margin-inline-start: 5px;
+}
+.office .linkedRow .sellerLine {
+  display: block;
+  font-size: 12px;
+  line-height: 1.95;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.office .pipeline .ticketBody .sellerLine {
+  margin-top: 5px;
+}
+.office .pipeline .buyer .profileName {
+  flex: 1;
+}
+.office .linkedRow .profileName bdi {
+  white-space: normal;
+}
+.office .linkedRow .recordPrimary:focus-visible {
+  outline-offset: -3px;
+}
+@media (max-width: 650px) {
+  .office .partyLinks {
+    gap: 3px 14px;
+  }
+  .office .conversation .partyLinks {
+    padding: 8px 12px;
+  }
+  .office .linkedRow .sellerLine {
+    font-size: 12px;
+  }
+}

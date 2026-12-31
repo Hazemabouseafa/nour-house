@@ -1,0 +1,273 @@
+.office .account[data-section="chat"] {
+  width: min(100%, 940px);
+  margin-inline: auto;
+  min-width: 0;
+  gap: 10px;
+}
+.conversation {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  min-width: 0;
+}
+.chatHeading,
+.scheduled,
+.writeMessage,
+.receipt,
+.appointment summary,
+.chatActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.office .chatHeading {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.chatHeading img {
+  width: 74px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.chatHeading a {
+  flex: none;
+}
+.chatHeading div {
+  flex: 1;
+  min-width: 0;
+}
+.office .account .chatHeading h2 {
+  font: 700 17px/1.7 var(--ui);
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chatHeading small,
+.writeMessage small,
+.receipt,
+.dayStamp {
+  color: var(--subtle);
+  font-size: 12px;
+}
+.chatHeading button,
+.appointment summary {
+  color: var(--accent);
+  cursor: pointer;
+}
+.scheduled {
+  padding: 8px 18px;
+  justify-content: center;
+  background: var(--tint);
+}
+.messagesWindow {
+  position: relative;
+}
+.office .account .conversation .thread {
+  height: clamp(300px, 46dvh, 630px);
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  padding: 12px clamp(12px, 3vw, 36px) 18px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  background: var(--soft);
+}
+.dayStamp {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 10px auto 20px;
+}
+.dayStamp:before,
+.dayStamp:after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--line);
+}
+.thread .bubble {
+  width: fit-content;
+  max-width: 78%;
+  margin: 7px 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px 17px 17px 17px;
+  padding: 10px 16px;
+  margin-right: auto;
+}
+.thread .mine .bubble {
+  margin-right: 0;
+  margin-left: auto;
+  border-radius: 17px 4px 17px 17px;
+  background: light-dark(#173962, #234672);
+  border-color: transparent;
+  color: white;
+}
+.bubble strong {
+  font-size: 12px;
+  color: var(--accent);
+}
+.office .account .bubble p {
+  color: inherit;
+  margin: 0;
+  font: 470 15px/1.9 var(--ui);
+  text-align: start;
+}
+.bubble img {
+  max-width: 100%;
+  width: 215px;
+  height: 152px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+.receipt {
+  font-size: 11px;
+  gap: 4px;
+  margin-top: 4px;
+  justify-content: flex-end;
+}
+.mine .receipt {
+  color: #e3edfa;
+}
+.receipt svg {
+  width: 16px;
+  height: 16px;
+  color: #ffdb91;
+}
+.office .thread .firstMessage {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  margin: 60px auto;
+  background: none;
+  color: var(--subtle);
+  gap: 8px;
+}
+.office .newBelow {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 18px #0002;
+}
+.writeMessage {
+  flex-wrap: wrap;
+  padding: 14px 18px 10px;
+  border-top: 1px solid var(--line);
+  row-gap: 6px;
+}
+.office .account .writeMessage textarea {
+  flex: 1;
+  min-width: 0;
+  resize: none;
+  field-sizing: content;
+  min-height: 48px;
+  max-height: 140px;
+  padding: 9px 14px;
+  border-radius: 14px;
+  font-size: 16px;
+  background: var(--soft);
+  line-height: 1.75;
+}
+.writeMessage small {
+  width: 100%;
+}
+.writeMessage .attachment {
+  max-width: 26%;
+}
+.writeMessage .attachment label {
+  min-width: 0;
+  max-width: 100%;
+}
+.office .writeMessage .primary {
+  height: 48px;
+  border-radius: 14px;
+}
+.writeMessage .primary svg {
+  transform: scaleX(-1);
+}
+.appointment {
+  border-top: 1px solid var(--line);
+}
+.appointment summary {
+  padding: 12px 18px;
+  font-weight: 600;
+  font-size: 13px;
+}
+.appointment summary svg:last-child {
+  margin-right: auto;
+}
+.appointment[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.appointment .visitForm {
+  padding: 0 18px 16px;
+}
+.chatActions {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.office .account .chatActions .jump {
+  background: none;
+  border: none;
+  font-size: 13px;
+  padding: 6px;
+  color: var(--subtle);
+}
+@media (max-width: 640px) {
+  .office .chatHeading {
+    padding: 10px;
+    gap: 8px;
+  }
+  .chatHeading img {
+    width: 48px;
+    height: 48px;
+  }
+  .office .account .chatHeading h2 {
+    font-size: 14px;
+  }
+  .chatHeading button span,
+  .writeMessage .primary span,
+  .writeMessage .attachment label span {
+    display: none;
+  }
+  .office .account .writeMessage .primary,
+  .writeMessage .attachment label {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+    min-width: 44px;
+  }
+  .writeMessage {
+    gap: 6px;
+    padding: 10px;
+  }
+  .writeMessage small {
+    font-size: 11px;
+  }
+  .writeMessage .attachment:has(button) {
+    max-width: 100%;
+    width: 100%;
+  }
+  .writeMessage .attachment:has(button) label {
+    width: auto;
+    padding-inline: 10px;
+  }
+  .writeMessage .attachment:has(button) label span {
+    display: block;
+  }
+  .thread .bubble {
+    max-width: 93%;
+    padding: 8px 12px;
+  }
+  .office .account .conversation .thread {
+    height: clamp(210px, 47dvh, 550px);
+    min-height: 0;
+  }
+}

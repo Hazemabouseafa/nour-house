@@ -1,0 +1,803 @@
+.estate {
+  --ivory: #fff8e9;
+  --navy: #031537;
+  --champagne: #ffd184;
+  --gallery: light-dark(#fcf8ef, #011234);
+  --brass: light-dark(#79511c, #ffce81);
+  background: var(--gallery);
+  overflow: clip;
+}
+.estate .lifestyle {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: max(620px, 100svh);
+  background: #071b3e;
+  color: var(--ivory);
+  overflow: clip;
+}
+.estate .terrace {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 5vh 5.7% 6vh;
+}
+.estate .sky,
+.estate .sky img,
+.estate .terrace:after,
+.estate .dimming {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.estate .sky {
+  z-index: -3;
+  transform-origin: 46% 60%;
+}
+.estate .sky img {
+  object-fit: cover;
+  object-position: 50% 34%;
+}
+.estate .morning img {
+  opacity: 0;
+  transition: opacity 1.25s cubic-bezier(0.42, 0, 0.14, 1);
+}
+html[data-theme="light"] .estate .morning img.ready {
+  opacity: 1;
+}
+.estate .terrace:after {
+  content: "";
+  z-index: -2;
+  background:
+    linear-gradient(
+      180deg,
+      #000d2990,
+      transparent 21%,
+      transparent 69%,
+      #01102bbb
+    ),
+    linear-gradient(270deg, #000c24aa, #000d2638 34%, transparent 55%);
+  transition: opacity 0.9s;
+}
+.estate .terrace[data-custom="true"]:after {
+  background:
+    linear-gradient(180deg, #000c24bd, transparent 40%, #00112c88),
+    linear-gradient(270deg, #000c24eb, transparent 85%);
+}
+.estate .dimming {
+  z-index: -1;
+  background: var(--gallery);
+  opacity: 0;
+}
+.estate header {
+  width: 91%;
+  margin: 0 auto;
+  min-height: clamp(82px, 10.1svh, 128px);
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+.estate header button {
+  font-size: clamp(15px, 1.19vw, 21px);
+  font-weight: 550;
+  white-space: nowrap;
+  color: inherit;
+}
+.estate .signature {
+  direction: ltr;
+  gap: 12px;
+}
+.estate .hamb,
+.estate .userGlyph {
+  display: none;
+}
+.estate .links,
+.estate .member {
+  display: flex;
+  align-items: center;
+}
+.estate .links {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  gap: clamp(34px, 4.1vw, 94px);
+}
+.estate .links button {
+  position: relative;
+}
+.estate .links button:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 4px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 100%;
+  transition: transform 0.38s;
+}
+.estate .links button:hover:after {
+  transform: scaleX(1);
+}
+.estate .member {
+  gap: clamp(14px, 2.2vw, 44px);
+}
+.estate .member .addUnit {
+  border: 1px solid #fffbe5d1;
+  border-radius: 8px;
+  padding: 4px 1.32vw;
+  gap: 11px;
+}
+.estate .member .addUnit svg {
+  order: 1;
+}
+.estate .member .nh-toggle {
+  border: none;
+  width: 42px;
+  color: var(--champagne);
+  background: transparent;
+}
+.estate .member .nh-toggle svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: 1.35;
+}
+.estate header button:hover,
+.estate .motto a:hover {
+  color: var(--champagne);
+}
+.estate .member .addUnit:hover {
+  background: var(--ivory);
+  color: var(--navy);
+}
+.estate .motto {
+  width: 45%;
+  overflow-wrap: anywhere;
+  color: var(--ivory);
+  transition: color 1s;
+}
+.estate .motto em {
+  transition: color 1s;
+}
+.estate .motto h1 {
+  font: 650 clamp(75px, min(8.95vw, 14.6svh), 198px)/1.13 var(--display);
+  text-shadow: 0 3px 32px #050f2529;
+}
+.estate .motto h1 span,
+.estate .motto em {
+  display: block;
+}
+.estate .motto em {
+  font: inherit;
+  color: var(--champagne);
+}
+.estate .motto a {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 44px;
+  transition: color 0.25s;
+  font-size: clamp(17px, 1.52vw, 28px);
+  font-weight: 550;
+  margin-top: clamp(16px, 2.4vh, 32px);
+  border-bottom: 1px solid currentColor;
+  color: inherit;
+  padding: 3px 0;
+}
+.estate .motto a svg {
+  stroke-width: 1.2;
+  transition: transform 0.4s ease;
+}
+.estate .motto a:hover svg {
+  transform: translateX(-6px);
+}
+.estate [data-copy="true"] h1 {
+  font-size: clamp(48px, 5.3vw, 98px);
+  line-height: 1.28;
+  text-wrap: balance;
+}
+.estate .motto p {
+  font-size: clamp(16px, 1.38vw, 24px);
+  margin-top: 12px;
+  max-width: 36ch;
+}
+.estate .sunPath {
+  position: absolute;
+  left: 9.2%;
+  top: max(86px, 11.2%);
+  width: min(30vw, 52svh);
+  color: #ffdd9e;
+  filter: drop-shadow(0 1px 4px #03153880);
+}
+.estate .sunPath svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.estate .sunPath svg svg {
+  width: 26px;
+  height: 26px;
+}
+.estate .orbitDot {
+  offset-path: path("M40 67 Q230 -37 420 67");
+  offset-distance: 56%;
+  transition: offset-distance 1.25s cubic-bezier(0.46, 0, 0.16, 1);
+  filter: drop-shadow(0 0 6px #ffcf6f);
+}
+html[data-theme="light"] .estate .orbitDot {
+  offset-distance: 9%;
+}
+html[data-theme="light"] .estate .terrace:has(.morning .ready):after {
+  background:
+    linear-gradient(
+      180deg,
+      #05215499,
+      transparent 21%,
+      transparent 71%,
+      #102c5159
+    ),
+    linear-gradient(270deg, #fff9e976, transparent 43%);
+}
+html[data-theme="light"] .estate .terrace:has(.morning .ready) .motto {
+  color: #051c3f;
+}
+html[data-theme="light"] .estate .terrace:has(.morning .ready) em {
+  color: #804710;
+}
+html[data-theme="light"] .estate .terrace:has(.morning .ready) .motto a:hover {
+  color: #693f04;
+}
+.estate .quick {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr 0.76fr;
+  align-items: center;
+  background: #fffaf0;
+  color: #101c37;
+  color-scheme: light;
+  z-index: 1;
+  width: min(87.5%, 1610px);
+  margin: 0 auto;
+  padding: clamp(9px, 1.1vh, 15px) 1.35%;
+  border-radius: 13px;
+  box-shadow: 0 10px 34px #00081c25;
+}
+.estate .quick label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 10px;
+  padding: 0 12%;
+  cursor: pointer;
+}
+.estate .quick label:first-child {
+  padding-inline-start: 5%;
+}
+.estate .quick label + label:before {
+  content: "";
+  position: absolute;
+  right: 0;
+  height: 68%;
+  width: 1px;
+  background: #13254b47;
+}
+.estate .quick label svg {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  left: 11%;
+}
+.estate .quick label:first-child svg:first-child {
+  right: 4%;
+  left: auto;
+  width: 23px;
+  height: 23px;
+}
+.estate .quick select {
+  color: inherit;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-radius: 0;
+  appearance: none;
+  background: transparent;
+  font: 580 clamp(16px, 1.28vw, 22px)/1.6 var(--ui);
+  padding: 0;
+  padding-inline-end: 27px;
+  text-overflow: ellipsis;
+}
+.estate .quick label:first-child select {
+  padding-inline-start: 31px;
+}
+.estate .quick button {
+  background: var(--navy);
+  color: var(--ivory);
+  font-size: clamp(18px, 1.5vw, 26px);
+  height: clamp(50px, 6.2svh, 76px);
+  gap: 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  direction: ltr;
+}
+.estate .quick button:hover {
+  background: #153963;
+}
+.estate .quick button svg {
+  stroke-width: 1.46;
+}
+.estate .toCollection {
+  align-self: center;
+  min-height: 50px;
+  height: 6.5svh;
+  width: 54px;
+  color: #ffdfa6;
+}
+.estate .toCollection svg {
+  transition: transform 0.35s;
+  stroke-width: 1.25;
+  width: 24px;
+  height: 24px;
+}
+.estate .toCollection:hover svg {
+  transform: translateY(5px);
+}
+.estate .categoryShow {
+  padding: clamp(50px, 9svh, 118px) 0 clamp(40px, 7svh, 92px);
+  color: var(--brass);
+}
+.estate .railTitle {
+  text-align: center;
+  margin-bottom: clamp(14px, 2.6svh, 36px);
+}
+.estate .railTitle strong {
+  display: block;
+  color: light-dark(#051836, #fff8ed);
+  font:
+    400 clamp(54px, min(6.9vw, 11svh), 143px)/1.13 "Marcellus",
+    serif;
+  letter-spacing: 0.113em;
+  padding-left: 0.113em;
+}
+.estate .railTitle h2 {
+  font: 500 clamp(22px, 2.2vw, 45px)/1.55 var(--display);
+  margin-top: 5px;
+}
+.estate .categoryRail {
+  width: 100%;
+  height: clamp(320px, min(36.8vw, 59svh), 800px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: safe center;
+  overflow: auto hidden;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.estate .categoryRail a {
+  width: 25%;
+  height: 91%;
+  flex: none;
+  display: block;
+  color: #fff;
+  scroll-snap-align: center;
+}
+.estate .categoryRail.looping {
+  overflow: clip;
+  display: block;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+.estate .categoryRail.looping:active {
+  cursor: grabbing;
+}
+.estate .categoryRail.looping a {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 100%;
+  transform-origin: 0 0;
+  scroll-snap-align: none;
+}
+.estate .categoryRail a:focus-visible {
+  outline-offset: -5px;
+  outline: 3px solid #fff3ba;
+  z-index: 1;
+}
+.estate .categoryRail a > span {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  background: #142743;
+}
+.estate .categoryRail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  transition: scale 0.85s cubic-bezier(0.17, 0.66, 0.2, 1);
+}
+.estate .categoryRail b {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: absolute;
+  inset: auto 0 0;
+  padding: 34% 9% 7%;
+  font: 650 clamp(23px, 2.8vw, 52px)/1.5 var(--ui);
+  text-shadow: 0 1px 8px #0007;
+  overflow-wrap: anywhere;
+  background: linear-gradient(transparent, #00091cc9);
+}
+.estate .categoryRail b svg {
+  stroke-width: 1.45;
+  width: 0.95em;
+  height: 0.95em;
+  transition: transform 0.48s;
+}
+@media (hover: hover) {
+  .estate .categoryRail a:hover img {
+    scale: 1.07;
+  }
+  .estate .categoryRail a:hover svg {
+    transform: translate(3px, -3px);
+  }
+}
+.estate .collectionButtons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2.4vw;
+  position: relative;
+  margin: 14px auto 0;
+  width: fit-content;
+}
+/* Reserve the toolbar height before the rail measures itself, including on Back. */
+.estate .collectionButtons[data-visible="false"] {
+  visibility: hidden;
+}
+.collectionButtons button {
+  width: 44px;
+  color: inherit;
+}
+.collectionButtons button:hover {
+  color: var(--text);
+}
+.collectionButtons svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: 1.4;
+}
+.railProgress {
+  width: min(25vw, 430px);
+  height: 2px;
+  background: light-dark(#d1c8b5, #8a806688);
+}
+.railProgress div {
+  height: 100%;
+  background: var(--brass);
+  transition: transform 0.5s;
+}
+.railTools {
+  position: absolute;
+  left: calc(100% + 12px);
+}
+.railTools button svg {
+  width: 17px;
+  height: 17px;
+}
+@media (max-width: 1000px) {
+  .estate .links {
+    gap: 22px;
+  }
+  .estate header button {
+    font-size: 14px;
+  }
+  .estate .member {
+    gap: 11px;
+  }
+  .estate .quick {
+    width: 91%;
+  }
+  .estate .quick label {
+    padding-inline: 7%;
+  }
+  .estate .quick label svg {
+    left: 6%;
+    width: 17px;
+  }
+  .estate .categoryRail {
+    height: 36vw;
+  }
+}
+@media (max-width: 850px) {
+  .estate .links {
+    display: none;
+  }
+  .estate .hamb {
+    display: block;
+  }
+  .estate .member .userGlyph {
+    display: block;
+  }
+  .estate .member button span {
+    display: none;
+  }
+  .estate .categoryRail {
+    height: min(56vw, 52svh);
+  }
+  .estate .categoryRail a {
+    width: 42vw;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .estate .terrace {
+    align-items: flex-start;
+    justify-content: center;
+    text-align: center;
+    padding-top: clamp(82px, 13.6svh, 165px);
+  }
+  .estate .sunPath {
+    left: 50%;
+    translate: -50% 0;
+    top: clamp(78px, 10svh, 135px);
+    width: min(57vw, 305px);
+  }
+  .estate .motto {
+    width: 88%;
+  }
+  .estate .motto h1 {
+    font-size: min(14.6vw, 9svh);
+    line-height: 1.24;
+  }
+  .estate .motto em,
+  .estate .motto h1 span {
+    display: inline;
+  }
+  .estate .motto a {
+    margin-top: 4px;
+    font-size: clamp(16px, 2vw, 22px);
+  }
+  .estate .sky img {
+    object-position: 50% 70%;
+  }
+  .estate .terrace[data-custom="false"]:after {
+    background: linear-gradient(
+      180deg,
+      #00102a90,
+      transparent 44%,
+      transparent 65%,
+      #000a2390
+    );
+  }
+  html[data-theme="light"] .estate .terrace:has(.morning .ready):after {
+    background: linear-gradient(
+      180deg,
+      #001f4caa,
+      transparent 27%,
+      transparent 68%,
+      #00143188
+    );
+  }
+  .estate [data-copy="true"] .motto h1 {
+    font-size: clamp(35px, 6.8vw, 65px);
+  }
+  .estate [data-copy="true"] .motto p {
+    margin: 5px auto 0;
+    font-size: 15px;
+  }
+}
+@media (max-width: 700px) {
+  .estate .lifestyle {
+    min-height: max(650px, 100svh);
+  }
+  .estate header {
+    width: 92%;
+    min-height: 72px;
+  }
+  .estate .member {
+    gap: 9px;
+  }
+  .estate .signature {
+    gap: 5px;
+  }
+  .estate .member .nh-toggle {
+    width: 32px;
+  }
+  .estate .member .nh-toggle svg {
+    width: 23px;
+    height: 23px;
+  }
+  .estate .member .addUnit {
+    font-size: 13px;
+    padding: 0 10px;
+    min-height: 36px;
+    gap: 4px;
+    border-radius: 6px;
+  }
+  .estate .member .addUnit svg {
+    display: none;
+  }
+  .estate .member button:not(.addUnit) {
+    min-width: 32px;
+  }
+  .estate .member .userGlyph {
+    width: 20px;
+    height: 20px;
+  }
+  .estate .quick {
+    grid-template-columns: 1fr 1fr;
+    width: 90%;
+    border-radius: 12px;
+    gap: 0;
+    padding: 6px 12px 12px;
+  }
+  .estate .quick label {
+    padding: 0 10px;
+  }
+  .estate .quick label:first-child {
+    padding: 0 10px;
+    grid-column: span 2;
+    border-bottom: 1px solid #decfb9;
+  }
+  .estate .quick label:first-child svg:first-child {
+    right: 8px;
+    width: 18px;
+    height: 18px;
+  }
+  .estate .quick label:first-child select {
+    padding-inline-start: 24px;
+  }
+  .estate .quick label:first-child svg:last-child {
+    left: 8px;
+  }
+  .estate .quick label:nth-child(2):before {
+    display: none;
+  }
+  .estate .quick label:nth-child(3) {
+    padding-inline-start: 18px;
+  }
+  .estate .quick label:nth-child(3):before {
+    height: 50%;
+  }
+  .estate .quick select {
+    font-size: 16px;
+    min-height: 46px;
+    padding-inline-end: 18px;
+  }
+  .estate .quick button {
+    grid-column: span 2;
+    margin-top: 5px;
+    height: 46px;
+    font-size: 17px;
+  }
+  .estate .toCollection {
+    height: 48px;
+    min-height: 48px;
+  }
+  .estate .railTitle strong {
+    font-size: 9.6vw;
+    letter-spacing: 0.115em;
+  }
+  .estate .railTitle h2 {
+    font-size: 23px;
+  }
+  .estate .categoryRail {
+    height: min(88vw, 53svh);
+  }
+  .estate .categoryRail a {
+    width: 68vw;
+  }
+
+  .estate .categoryRail b {
+    font-size: clamp(22px, 6.8vw, 34px);
+  }
+  .estate .collectionButtons {
+    gap: 12px;
+  }
+  .railTools {
+    left: calc(100% + 4px);
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .estate .categoryShow {
+    padding-top: 6svh;
+  }
+  .estate .railTitle {
+    margin-bottom: 1.25svh;
+  }
+  .estate .terrace[data-custom="false"] .sky {
+    height: 90%;
+    mask-image: linear-gradient(black 86%, transparent 100%);
+  }
+  html[data-theme="light"] .estate .lifestyle {
+    background: #264b70;
+  }
+  .estate .motto {
+    width: 100%;
+  }
+  .estate .sunPath {
+    top: clamp(76px, 11.4svh, 145px);
+  }
+  .estate .terrace[data-custom="true"]:after {
+    background: linear-gradient(
+      180deg,
+      #001131d6 0%,
+      #00112a99 35%,
+      transparent 70%,
+      #011028b0
+    );
+  }
+}
+@media (min-aspect-ratio: 17/10) {
+  .estate .sky img {
+    object-position: 50% 25%;
+  }
+  .estate .sunPath {
+    width: 24vw;
+    left: 9%;
+    top: 13%;
+  }
+}
+@media (max-width: 372px) {
+  .estate .member {
+    gap: 4px;
+  }
+  .estate .member .addUnit {
+    padding: 0 6px;
+    font-size: 12px;
+  }
+  .estate .quick label {
+    padding: 0 5px;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .estate .lifestyle {
+    min-height: 520px;
+  }
+  .estate .sunPath {
+    top: 74px;
+  }
+  .estate .motto h1 {
+    font-size: 58px;
+  }
+  .estate .terrace {
+    padding-block: 2vh;
+  }
+  .estate .motto {
+    width: 46%;
+  }
+  .estate .quick {
+    grid-template-columns: 1.1fr 1fr 1fr 0.8fr;
+    padding: 6px;
+  }
+  .estate .quick label:first-child,
+  .estate .quick button {
+    grid-column: auto;
+    margin: 0;
+    border: 0;
+  }
+  .estate .quick select {
+    font-size: 14px;
+  }
+  .estate .quick label {
+    padding: 0 6px;
+  }
+  .estate .quick label:first-child select {
+    padding: 0;
+  }
+  .estate .quick label svg {
+    display: none;
+  }
+}

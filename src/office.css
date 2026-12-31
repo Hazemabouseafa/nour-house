@@ -1,0 +1,2073 @@
+body:has(.office) :is(.innerHead, .crumb, footer.bar) {
+  display: none;
+}
+main.inside:has(.office) {
+  padding: 0;
+  margin: 0;
+  max-width: none;
+  width: 100%;
+  border: none;
+}
+.office {
+  --ink: var(--text);
+  --edge: var(--line);
+  --muted: var(--subtle);
+  --green: var(--accent);
+  background: var(--soft);
+  color: var(--ink);
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 238px minmax(0, 1fr);
+  font: 450 14px/1.7 var(--ui);
+  font-variant-numeric: tabular-nums;
+  caret-color: var(--green);
+}
+.office ::selection {
+  background: #bcecef;
+  color: #093a4e;
+}
+.office aside {
+  background: #092d41;
+  color: #def0fa;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: auto;
+  padding: 0 16px;
+  scrollbar-color: #547384 #092d41;
+  scrollbar-width: thin;
+}
+.brandrow,
+.officebar,
+.who,
+.deskTitle,
+.sectionTitle,
+.sidelinks a,
+.sidelinks button,
+.desk a,
+.deskTitle span,
+.cashline,
+.findrow,
+.entity,
+.numbers span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.officebrand {
+  font: 30px var(--ui);
+  color: white;
+  letter-spacing: 0.015em;
+}
+.brandrow {
+  height: 81px;
+  padding-inline: 14px;
+  border-bottom: 1px solid #284b60;
+}
+.brandrow button {
+  display: none;
+}
+.sidelinks {
+  padding-block: 22px;
+  display: grid;
+  gap: 6px;
+}
+.sidelinks a,
+.sidelinks button {
+  min-height: 46px;
+  border-radius: 8px;
+  padding: 8px 13px;
+  font-weight: 600;
+  justify-content: flex-start;
+  gap: 13px;
+}
+.sidelinks a:hover,
+.sidelinks button:hover {
+  background: #183e52;
+  color: white;
+}
+.sidelinks a[aria-current] {
+  background: #12596a;
+  color: white;
+}
+.sidelinks svg {
+  color: #a5c7d5;
+  width: 19px;
+  height: 19px;
+}
+.sidelinks a[aria-current] svg {
+  color: #6ae2d5;
+}
+.sidelinks a:last-of-type {
+  margin-top: 30px;
+}
+.sidelinks strong,
+.sidelinks a svg:nth-child(2) {
+  margin-inline-start: auto;
+}
+.officebar {
+  padding: 0 3.5%;
+  background: var(--panel);
+  height: 81px;
+  border-bottom: 1px solid var(--edge);
+  gap: 22px;
+}
+.officebar form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  color: var(--muted);
+}
+.officebar form svg,
+.alarm svg {
+  width: 21px;
+  height: 21px;
+}
+.office .officebar input {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-height: 40px;
+  font-size: 14px;
+  max-width: 480px;
+}
+.office input::placeholder {
+  color: var(--subtle);
+}
+.alarm {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+}
+.alarm b {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #a62f32;
+  color: white;
+  border-radius: 10px;
+  padding: 0 6px;
+  font-size: 12px;
+}
+.who {
+  border-inline-start: 1px solid var(--edge);
+  padding-inline-start: 22px;
+}
+.initial {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--accent);
+  font-weight: 800;
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+.office small {
+  display: block;
+  font: 500 12px/1.7 var(--ui);
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.desk {
+  padding: 25px 3.5% 56px;
+  max-width: 1500px;
+  margin: auto;
+}
+.deskTitle,
+.sectionTitle,
+.cashline {
+  justify-content: space-between;
+}
+.deskTitle {
+  margin-bottom: 22px;
+}
+.deskTitle h1 {
+  font-size: 26px;
+  font-weight: 800;
+}
+.deskTitle span,
+.deskTitle a:not(.primary) {
+  color: var(--muted);
+  font-size: 14px;
+}
+.office h2,
+.office h3 {
+  font: 750 18px/1.6 var(--ui);
+  margin: 0;
+}
+.office h3 {
+  font-size: 16px;
+}
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(298px, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+.lower {
+  margin-top: 20px;
+  align-items: start;
+}
+.paper,
+.office .account > .block,
+.office .account > form,
+.office .account > p:not(.block) {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  min-width: 0;
+  overflow: hidden;
+}
+.office .account > .block,
+.office .account > form,
+.office .account > p:not(.block) {
+  padding: 22px;
+}
+.office .account > .block {
+  gap: 12px;
+}
+.office .account > .block p:empty,
+.office .tools:empty {
+  display: none;
+}
+.office .account button:not(.primary, .tools button),
+.backlink {
+  color: var(--green);
+  font-weight: 700;
+  justify-content: flex-start;
+  align-self: flex-start;
+}
+.office .account > .block button:not(.primary) {
+  border: 1px solid var(--edge);
+  padding: 6px 14px;
+  border-radius: 8px;
+}
+.office .account .tools {
+  flex-wrap: wrap;
+}
+.office .account .tools :is(select, input:not([type="checkbox"])) {
+  flex: 1 1 180px;
+  margin: 0;
+}
+.safe {
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.desk .ledger {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) 0.72fr 0.9fr 18px;
+  gap: 14px;
+  border-top: 1px solid var(--line);
+  padding: 12px 22px;
+  align-items: center;
+}
+.entity img {
+  width: 60px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 7px;
+  flex: none;
+}
+.entity > div {
+  min-width: 0;
+}
+.entity b {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rank:hover,
+.ledger:not(.head):hover,
+.tasks > a:hover,
+.results a:hover {
+  background: var(--soft);
+}
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--subtle);
+  background: var(--soft);
+  padding: 3px 9px;
+}
+.state:before {
+  content: "";
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.state.approved {
+  color: light-dark(#13684f, #83e6be);
+  background: light-dark(#e4f6ed, #103d39);
+}
+.state.pending,
+.state.more {
+  color: light-dark(#895000, #ffda88);
+  background: light-dark(#fff1d8, #46351c);
+}
+.state.paused,
+.state.rejected {
+  color: light-dark(#a52c37, #ffa8b5);
+  background: light-dark(#ffeaed, #511f36);
+}
+.measure {
+  font-size: 12px;
+}
+.measure div {
+  height: 5px;
+  border-radius: 4px;
+  background: var(--tint);
+  margin-top: 6px;
+}
+.measure i {
+  display: block;
+  height: 100%;
+  background: #14898d;
+  border-radius: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .measure i {
+    animation: draw 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes draw {
+    from {
+      clip-path: inset(0 0 0 100%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+}
+.desk .allRows {
+  justify-content: center;
+  border-top: 1px solid var(--edge);
+  min-height: 52px;
+}
+.tasks {
+  display: grid;
+  gap: 20px;
+}
+.tasks .sectionTitle {
+  padding-bottom: 12px;
+}
+.tasks > a,
+.tasks .paper > a,
+.results a,
+.results p {
+  padding: 13px 22px;
+  min-height: 54px;
+  border-top: 1px solid var(--line);
+}
+.tasks .paper > a b,
+.results svg {
+  margin-inline-start: auto;
+}
+.tasks .initial {
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+}
+.tasks progress {
+  height: 8px;
+  width: 88%;
+  margin: 3px auto 18px;
+  accent-color: #008681;
+}
+.noRows {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--muted);
+  padding: 32px 10px;
+}
+.findrow {
+  padding: 15px 22px;
+}
+.office .findrow select {
+  width: 160px;
+  flex: none;
+}
+.desk .ledger {
+  grid-template-columns: minmax(0, 2fr) 1fr 1fr 72px;
+}
+.ledger.head {
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 13px;
+}
+.ledger svg {
+  justify-self: end;
+}
+@media (max-width: 1220px) {
+  .office {
+    grid-template-columns: 209px minmax(0, 1fr);
+  }
+  .office aside {
+    padding-inline: 10px;
+  }
+  .summary {
+    gap: 14px;
+    grid-template-columns: minmax(0, 1.6fr) minmax(270px, 1fr);
+  }
+  .numbers a {
+    padding-inline: 14px;
+  }
+  .desk .rank {
+    padding-inline: 14px;
+    gap: 8px;
+  }
+  .entity img {
+    width: 47px;
+  }
+  .numbers span {
+    font-size: 12px;
+  }
+  .mix {
+    gap: 5%;
+  }
+  .desk {
+    padding-inline: 2.6%;
+  }
+}
+@media (max-width: 1050px) {
+  .office {
+    display: block;
+  }
+  .office aside {
+    position: static;
+    height: auto;
+    padding-inline: 3%;
+  }
+  .brandrow {
+    height: 58px;
+    justify-content: space-between;
+    padding: 0;
+  }
+  .brandrow button {
+    display: flex;
+    width: 46px;
+  }
+  .officebrand {
+    font-size: 23px;
+  }
+  .sidelinks {
+    display: none;
+  }
+  .unfold .sidelinks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .sidelinks a:last-of-type {
+    margin: 0;
+  }
+  .officebar {
+    height: 65px;
+  }
+  .deskTitle h1 {
+    font-size: 22px;
+  }
+}
+@media (max-width: 800px) {
+  .summary {
+    grid-template-columns: 100%;
+  }
+  .desk {
+    padding: 18px 14px 40px;
+  }
+  .officebar {
+    gap: 6px;
+  }
+  .officebar form {
+    gap: 6px;
+  }
+  .office .officebar input {
+    font-size: 13px;
+  }
+  .who {
+    padding-inline-start: 10px;
+  }
+  .who > div {
+    display: none;
+  }
+  .deskTitle {
+    margin-bottom: 14px;
+  }
+  .deskTitle span {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .deskTitle .primary {
+    padding: 6px 10px;
+    min-height: 42px;
+    font-size: 13px;
+  }
+  .sectionTitle {
+    padding: 15px;
+  }
+  .office h2 {
+    font-size: 16px;
+  }
+  .numbers a {
+    padding-inline: 9px;
+  }
+  .numbers span {
+    display: block;
+    font-size: 12px;
+  }
+  .numbers svg {
+    display: none;
+  }
+  .numbers b {
+    font-size: 23px;
+  }
+  .mix {
+    margin-inline: 14px;
+    gap: 7%;
+  }
+  .donut {
+    width: 102px;
+  }
+  .segments {
+    gap: 9px 10%;
+    font-size: 12px;
+  }
+  .segments a {
+    gap: 5px;
+  }
+  .desk .cash {
+    padding-inline: 17px;
+  }
+  .cash strong {
+    margin-bottom: 12px;
+    font-size: 27px;
+  }
+  .cashline {
+    min-height: 37px;
+  }
+  .desk .rank,
+  .desk .ledger {
+    grid-template-columns: minmax(0, 1fr) 90px 13px;
+    padding: 12px;
+    gap: 8px;
+  }
+  .rank .state,
+  .ledger > span:first-of-type:not(.state),
+  .ledger.head {
+    display: none;
+  }
+  .ledger .state {
+    font-size: 12px;
+  }
+  .entity {
+    gap: 7px;
+    font-size: 13px;
+  }
+  .entity img {
+    width: 44px;
+    height: 44px;
+  }
+  .findrow {
+    padding: 10px;
+    flex-wrap: wrap;
+  }
+  .office .findrow select {
+    width: 100%;
+  }
+  .office .account > .block,
+  .office .account > form {
+    padding: 15px;
+  }
+  .sidelinks a,
+  .sidelinks button {
+    padding: 6px;
+    font-size: 13px;
+    gap: 7px;
+  }
+  .tasks {
+    gap: 14px;
+  }
+  .office .pair {
+    grid-template-columns: 1fr;
+  }
+  .office .account form .primary {
+    width: 100%;
+  }
+}
+
+.office .findrow {
+  justify-content: space-between;
+}
+.office .findrow .backlink {
+  align-self: center;
+}
+.balances {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 22px 0;
+  row-gap: 16px;
+}
+.balances div {
+  padding-inline: 18px;
+  color: var(--muted);
+}
+.balances b {
+  display: block;
+  font-size: 19px;
+  color: var(--ink);
+}
+.office .account .paper .ledger:not(.head):hover,
+.numbers a:hover span,
+.segments a:hover {
+  color: var(--green);
+}
+.office .account .tools a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.office .deskTitle a.primary {
+  color: var(--on-action);
+}
+.office .deskTitle a.primary:hover {
+  background: var(--action-hover);
+}
+@media (max-width: 800px) {
+  .balances {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .balances b {
+    font-size: 15px;
+  }
+  .lower .tasks {
+    order: -1;
+  }
+  .lower:has(.tasks progress) .tasks {
+    order: 0;
+  }
+}
+
+.office {
+  --ink: var(--text);
+  --muted: var(--subtle);
+  --green: var(--accent);
+  --edge: var(--line);
+  background: var(--page);
+  color: var(--ink);
+}
+.office aside {
+  background: var(--soft);
+  border-inline-end: 1px solid var(--line);
+  color: var(--text);
+  scrollbar-color: #a4b0af transparent;
+}
+.officebrand {
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 23px var(--ui);
+}
+.officebrand svg {
+  width: 35px;
+  height: 35px;
+}
+.brandrow {
+  height: 74px;
+  border: 0;
+}
+.sidelinks {
+  gap: 3px;
+  padding-top: 12px;
+}
+.sidelinks a,
+.sidelinks button {
+  min-height: 42px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+.sidelinks a:hover,
+.sidelinks button:hover {
+  background: var(--soft);
+  color: var(--text);
+}
+.sidelinks a[aria-current] {
+  color: var(--accent);
+  background: var(--tint);
+  font-weight: 800;
+}
+.sidelinks svg,
+.sidelinks a[aria-current] svg {
+  color: inherit;
+  width: 18px;
+  height: 18px;
+}
+.sidelinks a[href="/page/flags"],
+.sidelinks a:last-of-type {
+  margin-top: 22px;
+}
+.sidelinks strong {
+  font: 600 12px var(--ui);
+}
+.officebar {
+  height: 68px;
+  gap: 16px;
+}
+.officebar .initial,
+.ops .initial {
+  color: var(--subtle);
+  background: var(--tint);
+  border: 1px solid var(--line);
+  font-size: 13px;
+}
+.officebar .initial {
+  height: 35px;
+  width: 35px;
+}
+.officebar .who {
+  font-size: 13px;
+}
+.office .officebar input {
+  font-size: 16px;
+}
+.desk {
+  padding-top: 24px;
+}
+.deskTitle {
+  margin-bottom: 9px;
+}
+.deskTitle h1 {
+  font-size: 27px;
+  letter-spacing: 0;
+}
+.deskTitle span {
+  font-size: 13px;
+}
+.paper,
+.office .account > .block,
+.office .account > form,
+.office .account > p:not(.block) {
+  border-radius: 7px;
+}
+.account {
+  margin-top: 18px;
+}
+.ops {
+  font-size: 14px;
+}
+.snapshot,
+.opTabs,
+.opFilters,
+.opFoot {
+  display: flex;
+  align-items: center;
+}
+.snapshot {
+  gap: 23px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  margin-bottom: 21px;
+  font-size: 13px;
+}
+.snapshot strong {
+  font: 700 14px var(--ui);
+  color: var(--ink);
+}
+.snapshot button {
+  margin-inline-start: auto;
+  border: 1px solid var(--line);
+  min-height: 35px;
+  padding: 0 12px;
+  color: var(--ink);
+  border-radius: 6px;
+  font-weight: 700;
+}
+.snapshot button:hover,
+.opFoot a:hover {
+  background: var(--soft);
+}
+.opTabs {
+  gap: 28px;
+  border-bottom: 1px solid var(--line);
+}
+.opTabs a {
+  height: 46px;
+  gap: 8px;
+  white-space: nowrap;
+  font-weight: 650;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+}
+.opTabs span {
+  font: 600 12px var(--ui);
+  color: var(--subtle);
+  padding: 3px 6px;
+  background: var(--soft);
+  border-radius: 4px;
+}
+.opTabs a[aria-current] {
+  font-weight: 800;
+  color: var(--green);
+  border-color: currentColor;
+}
+.opTabs a[aria-current] span {
+  background: var(--tint);
+  color: var(--green);
+}
+.opFilters {
+  gap: 9px;
+  margin: 19px 0;
+}
+.opFilters label {
+  position: relative;
+  flex: 1;
+  max-width: 350px;
+  margin-inline-end: auto;
+}
+.opFilters label button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 39px;
+  min-height: 0;
+  width: 38px;
+  color: var(--subtle);
+}
+.office .opFilters select,
+.office .opFilters input {
+  border-radius: 6px;
+  min-height: 39px;
+  padding: 4px 12px;
+  font-size: 13px;
+  margin: 0;
+  border-color: var(--line);
+  font-weight: 550;
+}
+.office .opFilters input {
+  padding-right: 38px;
+}
+.office .opFilters select {
+  width: auto;
+  max-width: 180px;
+}
+.opFilters > a {
+  font-size: 12px;
+  color: var(--green);
+  font-weight: 700;
+}
+.desk .opRow {
+  display: grid;
+  grid-template-columns: minmax(225px, 2.6fr) 1fr 1fr 0.85fr 0.7fr 20px;
+  gap: 13px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 14px;
+  min-height: 74px;
+}
+.desk .dataGrid[data-view="accounts"] .opRow {
+  grid-template-columns: minmax(220px, 2fr) repeat(4, 1fr) 20px;
+}
+.desk .dataGrid[data-count="4"] .opRow {
+  grid-template-columns: minmax(195px, 2fr) repeat(3, 1fr) 20px;
+}
+.desk .opHead {
+  background: var(--soft);
+  color: var(--subtle);
+  min-height: 39px;
+  font-size: 12px;
+  border-radius: 5px 5px 0 0;
+  padding-block: 0;
+}
+.opHead a {
+  gap: 6px;
+  font-weight: 650;
+  min-height: 38px;
+}
+.opHead svg {
+  width: 13px;
+  height: 13px;
+}
+.opRow.linkedRow:hover {
+  background: var(--soft);
+  color: var(--accent);
+}
+.opRow > svg {
+  color: var(--subtle);
+  width: 17px;
+}
+.field-title {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+.field-title div {
+  min-width: 0;
+}
+.field-title img {
+  width: 68px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 5px;
+  flex: none;
+}
+.field-title b {
+  font-weight: 720;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.office .field-title small {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin-top: 3px;
+}
+.field-title bdi {
+  font: 500 12px/1.55 var(--ui);
+}
+.field-price,
+.field-sale,
+.field-balance {
+  font: 600 15px var(--ui);
+}
+.field-requests,
+.field-views {
+  font: 500 14px var(--ui);
+}
+.field-status,
+.field-action {
+  font-size: 13px;
+  font-weight: 650;
+}
+.field-status span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.field-status span:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #899195;
+}
+.field-status .available:before {
+  background: #248562;
+}
+.field-status .wait:before {
+  background: #b5770b;
+}
+.field-action {
+  color: var(--green);
+}
+.opFoot {
+  gap: 16px;
+  padding-top: 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.opFoot span {
+  margin-inline-end: auto;
+}
+.nothing {
+  text-align: center;
+  padding: 55px 16px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--edge);
+}
+@media (max-width: 1200px) {
+  .desk .opRow {
+    gap: 8px;
+    padding-inline: 9px;
+  }
+  .field-title img {
+    width: 54px;
+    height: 45px;
+  }
+  .opTabs {
+    gap: 18px;
+  }
+  .opFilters label {
+    min-width: 180px;
+  }
+  .opFilters {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 1050px) {
+  .office aside {
+    border-bottom: 1px solid var(--edge);
+  }
+  .brandrow {
+    height: 54px;
+  }
+  .officebrand {
+    font-size: 19px;
+  }
+  .officebrand svg {
+    height: 29px;
+    width: 29px;
+  }
+  .sidelinks a[href="/page/flags"],
+  .sidelinks a:last-of-type {
+    margin-top: 0;
+  }
+  .officebar {
+    height: 57px;
+  }
+  .office .deskTitle h1 {
+    font-size: 22px;
+  }
+}
+@media (max-width: 800px) {
+  .office .deskTitle span {
+    font-size: 12px;
+  }
+  .deskTitle span svg {
+    display: none;
+  }
+  .office .deskTitle h1 {
+    font-size: 20px;
+  }
+  .snapshot {
+    gap: 7px 17px;
+    font-size: 12px;
+    margin: 14px 0 17px;
+  }
+  .snapshot a {
+    gap: 5px;
+  }
+  .snapshot strong {
+    font-size: 13px;
+  }
+  .snapshot button {
+    font-size: 12px;
+    min-height: 32px;
+    padding: 0 7px;
+  }
+  .opTabs {
+    gap: 6px 16px;
+    flex-wrap: wrap;
+    padding-block: 4px;
+  }
+  .opTabs a {
+    height: 35px;
+    font-size: 13px;
+    gap: 5px;
+  }
+  .opFilters {
+    margin: 13px 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .opFilters label {
+    grid-column: 1/-1;
+    max-width: none;
+    width: 100%;
+  }
+  .office .opFilters select {
+    width: 100%;
+    font-size: 12px;
+    padding: 3px;
+  }
+  .desk .dataGrid .opHead {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 4px 7px;
+    gap: 2px 12px;
+    font-size: 12px;
+  }
+  .opHead a {
+    gap: 2px;
+    min-height: 30px;
+  }
+  .desk .dataGrid .opRow.linkedRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px 15px;
+    position: relative;
+    padding: 14px 3px;
+  }
+  .opRow > svg {
+    position: absolute;
+    left: 0;
+    top: 28px;
+  }
+  .field-title {
+    width: 100%;
+    padding-left: 20px;
+  }
+  .field-title img {
+    height: 48px;
+    width: 64px;
+  }
+  .opRow > div:not(.field-title) {
+    font-size: 12px;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .opRow > div:not(.field-title, .field-status, .field-action):before {
+    content: attr(data-caption);
+    color: var(--muted);
+    font: 500 12px var(--ui);
+  }
+  .field-price:after {
+    content: "ج.م";
+    font-family: var(--ui);
+  }
+  .field-status span {
+    gap: 4px;
+  }
+  .field-status span:before {
+    width: 6px;
+    height: 6px;
+  }
+  .field-action {
+    margin-inline-start: auto;
+  }
+}
+
+/* Operations dashboard and account workflows */
+.office .sidelinks a,
+.office .sidelinks button {
+  min-height: 46px;
+  border-radius: 10px;
+}
+.office .sidelinks a[aria-current] {
+  box-shadow: inset -3px 0 var(--accent);
+}
+.office .sidelinks strong {
+  background: var(--panel);
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 2px 7px;
+}
+.office .officebar form {
+  max-width: 540px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding-inline: 13px;
+  background: var(--soft);
+  margin-inline-end: auto;
+}
+.office .officebar input {
+  background: transparent;
+  font-size: 15px;
+  width: 100%;
+  min-height: 42px;
+}
+.office .officebar form:focus-within {
+  outline: 2px solid var(--accent);
+}
+.office .officebar input:focus-visible {
+  outline: none;
+}
+.office .deskTitle {
+  margin-bottom: 20px;
+}
+.deskTitle .primary {
+  white-space: nowrap;
+}
+.office .desk .overview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block: 1px solid var(--line);
+  padding-block: 20px;
+  margin-bottom: 24px;
+}
+.overview a {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 1.45vw;
+  min-width: 0;
+}
+.overview a:not(:first-child) {
+  border-inline-start: 1px solid var(--line);
+}
+.overview a > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-weight: 550;
+  font-size: 14px;
+}
+.overview a span svg {
+  color: var(--accent);
+  width: 18px;
+}
+.overview strong {
+  font-size: clamp(17px, 1.4vw, 24px);
+  line-height: 1.65;
+  font-weight: 680;
+  overflow-wrap: anywhere;
+}
+.overview a > svg {
+  position: absolute;
+  left: 8px;
+  top: 12px;
+  width: 15px;
+  color: var(--muted);
+}
+.overview a:hover {
+  color: var(--accent);
+  background: var(--soft);
+}
+.ops .snapshot {
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+.snapshot .opTabs {
+  border: 0;
+  gap: clamp(12px, 1.6vw, 27px);
+  font-size: 14px;
+}
+.snapshot .opTabs a {
+  height: 48px;
+}
+.ops .snapshot button {
+  min-height: 40px;
+  margin-bottom: 4px;
+  border-radius: 9px;
+}
+.ops .opFilters {
+  align-items: center;
+}
+.office .opFilters :is(input, select, button) {
+  min-height: 44px;
+  border-radius: 9px;
+}
+.office .opFilters label button {
+  height: 44px;
+  min-height: 44px;
+}
+.desk .dataGrid {
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  overflow: clip;
+}
+.desk .dataGrid .opRow:last-child {
+  border-bottom: 0;
+}
+.desk .opHead {
+  font-size: 13px;
+  font-weight: 650;
+}
+.desk .opHead a {
+  min-height: 44px;
+}
+.desk .opRow .field-title img {
+  border-radius: 9px;
+}
+.opRow .field-action {
+  font-weight: 650;
+  font-size: 13px;
+  color: var(--accent);
+}
+.field-status span.wait {
+  color: light-dark(#845510, #ffda88);
+}
+.field-status span.available {
+  color: light-dark(#135e42, #83e6be);
+}
+.mobileOrder {
+  display: none;
+}
+.office .desk .opFoot a,
+.noRows button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid var(--edge);
+  padding: 7px 14px;
+  border-radius: 9px;
+}
+.desk .safe {
+  display: block;
+  margin: 0 0 16px;
+  padding: 9px 14px;
+  border-radius: 9px;
+  color: var(--subtle);
+  background: var(--soft);
+}
+.office .desk .paper,
+.office .account > .block,
+.office .account > form,
+.office .account > p:not(.block) {
+  border-radius: 13px;
+}
+.office .findrow .backlink {
+  white-space: nowrap;
+}
+.office .findrow :is(input, select) {
+  margin: 0;
+  min-height: 46px;
+}
+.office .findrow input {
+  flex: 1;
+  min-width: min(180px, 100%);
+}
+.office .account .tools select,
+.office .account .tools input {
+  margin: 0;
+}
+.office .thumb {
+  border-radius: 9px;
+}
+.office .account[data-section="edit"] form > h2 {
+  margin-bottom: 0;
+}
+.office .account[data-section="edit"] .pair,
+.office .account[data-section="profile"] .pair {
+  gap: 16px;
+}
+.office .account form > button.primary {
+  min-height: 49px;
+}
+.office .account button.jump {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 8px 14px;
+  align-self: flex-start;
+  min-height: 44px;
+}
+.office .account .jump:is(.jump-chat, .jump-consent, .jump-pay, .jump-edit) {
+  background: var(--action);
+  color: var(--on-action);
+  justify-content: center;
+}
+.office
+  .account
+  .jump:is(.jump-chat, .jump-consent, .jump-pay, .jump-edit):hover {
+  background: var(--action-hover);
+}
+.office .account button.danger,
+.office .account .jump-close {
+  color: light-dark(#99232e, #ffb6bc);
+}
+.office .account .ownedUnit {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  align-items: center;
+  gap: 5px 22px;
+}
+.ownedUnit > img {
+  grid-column: 1;
+  grid-row: 1/6;
+  width: 100%;
+  height: 135px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.ownedUnit > :not(img) {
+  grid-column: 2;
+}
+.ownedUnit > b {
+  color: var(--accent);
+  font-size: 17px;
+}
+.ownedUnit .tools select {
+  max-width: 175px;
+}
+.office .account .ownedUnit h3 {
+  margin: 0;
+}
+.office .account .dealEntry {
+  position: relative;
+  gap: 6px;
+}
+.dealEntry .tools {
+  max-width: 440px;
+  align-items: center;
+}
+.dealEntry .tools button.primary {
+  width: auto;
+}
+.dealEntry p {
+  color: var(--muted);
+}
+.dealEntry .jump {
+  margin-top: 8px;
+}
+.office .account .thread {
+  padding: 18px;
+  border-radius: 14px;
+  min-height: 180px;
+  max-height: 45svh;
+}
+.thread > div {
+  border-radius: 14px 14px 3px 14px;
+  padding: 10px 16px;
+  line-height: 1.8;
+}
+.thread > .self {
+  border-radius: 14px 14px 14px 3px;
+}
+.thread p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+}
+.thread > p {
+  color: var(--muted);
+  text-align: center;
+  margin-block: 36px;
+}
+.office .account .composer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 12px;
+  padding: 14px;
+}
+.composer textarea {
+  grid-column: 1/-1;
+  margin: 0;
+  min-height: 74px;
+  resize: vertical;
+}
+.composer label {
+  min-width: 0;
+}
+.composer input[type="file"] {
+  min-height: 38px;
+  padding: 4px;
+  font-size: 13px;
+}
+.composer .primary {
+  min-width: 110px;
+}
+.visitForm {
+  align-items: end;
+}
+.visitForm label {
+  flex: 1;
+  min-width: 0;
+}
+.office .account .visitForm input {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+}
+.balances b {
+  font-variant-numeric: tabular-nums;
+}
+.office .account > form input[type="file"] {
+  max-width: 100%;
+}
+.office .deskTitle a.primary:hover {
+  color: var(--on-action);
+}
+@media (min-width: 1000px) {
+  .office .account .dealEntry {
+    padding-inline-end: 204px;
+  }
+  .dealEntry .jump {
+    position: absolute;
+    left: 22px;
+    top: 20px;
+  }
+}
+@media (max-width: 1180px) {
+  .overview a > svg {
+    display: none;
+  }
+  .overview a > span {
+    font-size: 13px;
+  }
+  .snapshot .opTabs {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 800px) {
+  .office .desk .overview {
+    grid-template-columns: 1fr 1fr;
+    margin: 0 0 14px;
+    padding-block: 0;
+  }
+  .overview a {
+    padding: 12px 8px;
+    gap: 4px;
+  }
+  .overview a:nth-child(3) {
+    border-inline-start: none;
+  }
+  .overview a:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+  .overview a > span {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .overview strong {
+    font-size: clamp(14px, 4vw, 19px);
+  }
+  .ops .snapshot {
+    gap: 5px;
+    align-items: center;
+  }
+  .ops .snapshot .opTabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    gap: 16px;
+    padding: 0;
+    scrollbar-width: thin;
+    order: 2;
+    width: 100%;
+  }
+  .snapshot .opTabs a {
+    height: 45px;
+    font-size: 14px;
+  }
+  .ops .snapshot button {
+    margin: 0;
+    min-height: 40px;
+    font-size: 13px;
+    padding-inline: 12px;
+  }
+  .ops .opFilters {
+    margin-block: 12px;
+  }
+  .ops .opFilters select {
+    font-size: 13px;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .desk .dataGrid .opHead {
+    display: none;
+  }
+  .mobileOrder {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--soft);
+    padding: 6px 12px;
+  }
+  .mobileOrder label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .office .mobileOrder select {
+    margin: 0;
+    min-height: 42px;
+    max-width: 145px;
+    font-size: 13px;
+    border: 0;
+    background: var(--panel);
+  }
+  .desk .mobileOrder a {
+    gap: 3px;
+    font-size: 13px;
+    min-height: 44px;
+  }
+  .desk .dataGrid .opRow.linkedRow {
+    padding: 15px 12px;
+    gap: 9px 14px;
+  }
+  .desk .dataGrid .opRow.linkedRow > svg {
+    left: 9px;
+  }
+  .desk .dataGrid .field-title b {
+    white-space: normal;
+  }
+  .desk .dataGrid .field-title small {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .office .deskTitle {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 13px;
+  }
+  .deskTitle .primary {
+    font-size: 13px;
+    min-height: 43px;
+    padding: 6px 12px;
+  }
+  .office .account .ownedUnit {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 7px 12px;
+  }
+  .ownedUnit > img {
+    grid-row: 1/3;
+    height: 76px;
+  }
+  .office .ownedUnit > :is(p, .tools) {
+    grid-column: 1/-1;
+  }
+  .office .ownedUnit .tools select {
+    min-width: 105px;
+    flex: 1;
+  }
+  .office .account .ownedUnit .tools button {
+    padding-inline: 9px;
+  }
+  .office .account .composer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .office .account .composer .primary {
+    width: 100%;
+  }
+  .office .account .tools.visitForm {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .office .findrow input {
+    flex-basis: 100%;
+  }
+  .office .findrow select {
+    flex: 1;
+    min-width: 125px;
+  }
+  .office .officebar input {
+    font-size: 16px;
+  }
+  .office .officebar form {
+    padding-inline: 6px;
+  }
+  .office .officebar input::placeholder {
+    font-size: 12px;
+  }
+  .office .account[data-section="edit"] form .pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+.office .sidelinks strong {
+  white-space: nowrap;
+  flex: none;
+  text-align: center;
+  min-width: 24px;
+  padding-inline: 5px;
+  line-height: 1.6;
+}
+.office .sidelinks :is(a, button) {
+  gap: 9px;
+  padding-inline: 10px;
+}
+.office .sidelinks a:last-of-type {
+  border-top: 1px solid var(--edge);
+  border-radius: 0;
+  padding-block: 14px;
+}
+.office .sidelinks button {
+  color: light-dark(#932934, #ffb5bc);
+}
+.office .sidelinks button:hover {
+  background: var(--tint);
+}
+.ops .resultCaption {
+  display: none;
+}
+.office .account .attachment,
+.attachment label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.attachment label {
+  position: relative;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  min-height: 46px;
+  color: var(--accent);
+}
+.attachment label span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.attachment label input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.attachment label:focus-within {
+  outline: 2px solid var(--accent);
+}
+.office .account .ownedUnit h3 {
+  line-height: 1.65;
+}
+.office .account .ownedUnit .tools select {
+  padding-inline: 10px;
+}
+@media (min-width: 1051px) {
+  .office {
+    grid-template-columns: clamp(239px, 18vw, 265px) minmax(0, 1fr);
+  }
+}
+@media (max-width: 800px) {
+  .ops .resultCaption {
+    display: block;
+    color: var(--subtle);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .office .account .composer {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .composer textarea {
+    grid-column: 1/-1;
+  }
+  .office .account .composer button.primary {
+    min-width: 80px;
+    padding-inline: 14px;
+  }
+  .office .account .ownedUnit .tools {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 6px;
+  }
+  .office .account .ownedUnit .tools select {
+    min-width: 0;
+    width: 100%;
+    max-width: none;
+    font-size: 13px;
+  }
+  .office .account .ownedUnit .tools button {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .office .account .ownedUnit .tools .danger svg {
+    display: none;
+  }
+  .office .sidelinks a:last-of-type {
+    border: none;
+    padding-block: 6px;
+  }
+  .office .sidelinks :is(a, button) {
+    padding-inline: 5px;
+    gap: 6px;
+  }
+}
+
+.office {
+  --amber: light-dark(#9b6213, #f3cb7b);
+  --aqua: light-dark(#087b73, #55d1bc);
+  --blue: light-dark(#375dab, #82aaff);
+  --rose: light-dark(#b93e56, #ff9188);
+  --violet: light-dark(#62439e, #b4a1ff);
+  background: light-dark(#f1f4f8, #06152e);
+}
+.office .officebar,
+.office aside {
+  background: light-dark(#fff, #0b1e3c);
+}
+.office .sidelinks a[aria-current] {
+  background: var(--action);
+  color: var(--on-action);
+  box-shadow: none;
+}
+.office .sidelinks a[aria-current] span {
+  color: inherit;
+}
+.office .deskTitle {
+  margin-bottom: 20px;
+}
+.office .desk .overview {
+  gap: 14px;
+  border: 0;
+  padding: 0;
+  margin-bottom: 16px;
+}
+.office .desk .overview a {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  padding: 15px 18px;
+  gap: 7px;
+}
+.office .desk .overview a:hover,
+.desk .priority:hover,
+.desk .legend a:hover {
+  background: var(--tint);
+}
+.office .overview a:first-child {
+  --metric: var(--amber);
+}
+.office .overview a:nth-child(2) {
+  --metric: var(--blue);
+}
+.office .overview a:nth-child(3) {
+  --metric: var(--aqua);
+}
+.office .overview a:nth-child(4) {
+  --metric: var(--rose);
+}
+.office .overview a span svg {
+  background: color-mix(in srgb, var(--metric) 14%, transparent);
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  padding: 6px;
+  color: var(--metric);
+}
+.office .overview a strong {
+  font-weight: 670;
+  font-size: clamp(19px, 1.6vw, 30px);
+  line-height: 1.5;
+}
+.office .reports {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.office .report {
+  background: var(--panel);
+  padding: 16px 20px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+.office .report h2 {
+  font: 650 17px/1.6 var(--ui);
+  margin: 0 0 10px;
+}
+.office .report > p {
+  color: var(--subtle);
+  padding: 25px 0;
+}
+.office .distribution {
+  display: flex;
+  align-items: center;
+  gap: 7%;
+  min-height: 165px;
+}
+.office .dial {
+  width: 39%;
+  max-width: 164px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.office .dial svg {
+  width: 100%;
+  height: auto;
+  transform: rotate(-90deg);
+}
+.office .dial strong {
+  position: absolute;
+  font-size: 28px;
+}
+.office .legend {
+  flex: 1;
+  max-height: 300px;
+  overflow: auto;
+}
+.office .legend a {
+  min-height: 40px;
+  font-size: 13px;
+  gap: 8px;
+  padding: 2px 5px;
+  border-radius: 6px;
+}
+.office .legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.office .legend b {
+  margin-inline-start: auto;
+}
+.office .priority {
+  padding: 6px 0;
+  min-height: 56px;
+}
+.office .priority + .priority {
+  border-top: 1px solid var(--line);
+}
+.office .priority img,
+.office .priority > span {
+  width: 48px;
+  height: 40px;
+  border-radius: 7px;
+  object-fit: cover;
+  background: var(--soft);
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--subtle);
+}
+.office .priority div {
+  min-width: 0;
+}
+.office .priority :is(b, small) {
+  display: block;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.office .priority small {
+  color: var(--subtle);
+  font-size: 12px;
+}
+.office .priority em {
+  color: var(--accent);
+  margin-inline-start: auto;
+  font: 600 12px var(--ui);
+  white-space: nowrap;
+}
+.office .desk .dataGrid,
+.office .account .block,
+.office .account .paper,
+.office .account .thread {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.office .desk .opHead {
+  background: var(--tint);
+}
+.office .desk .opRow:hover:not(.opHead) {
+  background: var(--soft);
+}
+.office .desk .field-action {
+  color: var(--accent);
+}
+.office .account .dealEntry,
+.office .account .ownedUnit {
+  padding: 20px;
+}
+.office .account .dealEntry h3,
+.office .account .ownedUnit h3 {
+  font-size: 18px;
+}
+.office .desk .opFilters input,
+.office .desk .opFilters select,
+.office .desk .findrow input {
+  background: var(--panel);
+}
+.office .opTabs a[aria-current] {
+  color: var(--accent);
+}
+@media (max-width: 1150px) {
+  .office .reports {
+    grid-template-columns: 1fr 1.2fr;
+  }
+  .office .report {
+    padding: 14px;
+  }
+  .office .priority {
+    gap: 6px;
+  }
+  .office .priority img,
+  .office .priority > span {
+    width: 36px;
+    height: 34px;
+  }
+  .office .desk .overview a {
+    padding: 12px;
+  }
+}
+@media (max-width: 940px) {
+  .office .reports {
+    grid-template-columns: 1fr;
+  }
+  .office .distribution {
+    min-height: 120px;
+    justify-content: space-around;
+  }
+  .office .dial {
+    max-width: 125px;
+  }
+  .office .legend {
+    max-width: 400px;
+  }
+}
+@media (max-width: 800px) {
+  .office .desk .overview {
+    gap: 8px;
+  }
+  .office .desk .overview a {
+    padding: 9px 10px;
+    gap: 3px;
+  }
+  .office .overview a strong {
+    font-size: clamp(14px, 4.1vw, 19px);
+  }
+  .office .overview a span svg {
+    width: 22px;
+    height: 22px;
+    padding: 3px;
+    border-radius: 6px;
+  }
+  .office .overview a > svg {
+    display: none;
+  }
+  .office .reports {
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .office .report h2 {
+    font-size: 16px;
+  }
+  .office .priority b {
+    font-size: 13px;
+  }
+  .office .priority em {
+    font-size: 11px;
+  }
+  .office .priority > svg {
+    display: none;
+  }
+  .office .account .dealEntry,
+  .office .account .ownedUnit {
+    padding: 12px;
+  }
+}
+
+.office .desk .jumpRecords:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.office .desk .jumpRecords:focus {
+  padding: 10px;
+}
+#records {
+  scroll-margin-top: 110px;
+}
+.office .legend a {
+  min-height: 38px;
+}

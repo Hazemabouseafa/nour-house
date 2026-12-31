@@ -1,0 +1,64 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 25s
+    environment:
+      ORIGIN: ${ORIGIN:?Set the canonical HTTPS origin}
+      NOUR_KEY: ${NOUR_KEY:?Provide 64 random hexadecimal characters}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Provide a separate authentication secret}
+      DATABASE_URL: postgresql://nour:${POSTGRES_PASSWORD:?Use a random hexadecimal password}@database:5432/nour
+      CLAMD_HOST: scanner
+      SMTP_HOST: "${SMTP_HOST:-}"
+      SMTP_PORT: "${SMTP_PORT:-}"
+      SMTP_USER: "${SMTP_USER:-}"
+      SMTP_PASSWORD: "${SMTP_PASSWORD:-}"
+      SMTP_FROM: "${SMTP_FROM:-}"
+      VAPID_PUBLIC_KEY: "${VAPID_PUBLIC_KEY:-}"
+      VAPID_PRIVATE_KEY: "${VAPID_PRIVATE_KEY:-}"
+      VAPID_SUBJECT: "${VAPID_SUBJECT:-}"
+      UPLOADS_ENABLED: "${UPLOADS_ENABLED:-0}"
+      PRIVACY_URL: "${PRIVACY_URL:-}"
+    expose:
+      - "4280"
+    volumes:
+      - documents:/app/.private/main
+    depends_on:
+      database:
+        condition: service_healthy
+      scanner:
+        condition: service_started
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:4280/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 25s
+      retries: 5
+      start_period: 180s
+  database:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nour
+      POSTGRES_DB: nour
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Use a random hexadecimal password}
+    volumes:
+      - database-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD","pg_isready","-U","nour","-d","nour"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  scanner:
+    image: clamav/clamav:stable
+    restart: unless-stopped
+    volumes:
+      - signatures:/var/lib/clamav
+volumes:
+  documents:
+  database-data:
+  signatures:

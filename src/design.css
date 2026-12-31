@@ -1,0 +1,146 @@
+@import "./collection.css";
+:root {
+  --page: light-dark(#fff, #041536);
+  --panel: light-dark(#fff, #102749);
+  --soft: light-dark(#f2f5f8, #0b2042);
+  --tint: light-dark(#e5edf6, #1a365b);
+  --line: light-dark(#d6dfe8, #2b4367);
+  --accent: light-dark(#815715, #f4cd83);
+  --subtle: light-dark(#475971, #bbcae0);
+}
+#results .sub .layoutPick {
+  display: flex;
+  margin-inline-start: auto;
+  gap: 4px;
+}
+.layoutPick button {
+  width: 44px;
+  border-radius: 9px;
+}
+.layoutPick button[aria-pressed="true"] {
+  background: var(--action);
+  color: var(--on-action);
+}
+#results .filters,
+.inside .unitInfo,
+.inside .authCard {
+  border-radius: 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: clamp(16px, 2vw, 32px);
+}
+.inside .unitInfo {
+  align-self: start;
+}
+.inside .unitInfo :is(h1, h2) {
+  font-family: var(--display);
+  font-size: clamp(28px, 2.7vw, 44px);
+}
+.inside .authCard :is(h1, h2) {
+  font: 650 38px/1.4 var(--display);
+}
+.inside .authCard .hint {
+  background: var(--soft);
+}
+@media (min-width: 960px) {
+  main.inside:has(.authCard) {
+    width: min(88%, 1080px);
+    max-width: none;
+  }
+  .inside .authCard {
+    position: relative;
+    max-width: none;
+    width: 100%;
+    padding: 38px 5% 38px 54%;
+    min-height: 530px;
+  }
+  .inside .authCard:before {
+    content: "";
+    position: absolute;
+    inset: 0 51% 0 0;
+    background: url(/auth-cover.webp) center/cover;
+    border-radius: 18px 0 0 18px;
+  }
+}
+@media (max-width: 720px) {
+  #results .sub {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  #results .sub select {
+    max-width: 42%;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .estate * {
+    transition: none !important;
+  }
+}
+#results .sub select {
+  width: auto;
+}
+
+.installPage {
+  max-width: 620px;
+  margin: 30px auto 64px;
+  line-height: 2;
+}
+.installPage img {
+  border-radius: 18px;
+}
+.installPage h1 {
+  font: 650 38px/1.5 var(--display);
+  margin: 20px 0;
+}
+.installPage h2 {
+  font-size: 19px;
+  margin-top: 24px;
+}
+.installPage p {
+  color: var(--subtle);
+}
+.installPage .primary {
+  display: inline-flex;
+  margin-top: 22px;
+}
+footer.bar {
+  flex-wrap: wrap;
+}
+@media (display-mode: standalone) {
+  body {
+    padding-top: env(safe-area-inset-top);
+  }
+  footer.bar {
+    padding-bottom: max(22px, env(safe-area-inset-bottom));
+  }
+}
+#results .visitBack,
+.office .desk .visitBack,
+.office .desk .originBack {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  min-height: 40px;
+  width: fit-content;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  background: var(--panel);
+  font: 600 13px/1.65 var(--ui);
+  margin-block-end: 10px;
+}
+.visitBack svg,
+.originBack svg {
+  width: 17px;
+  height: 17px;
+  transform: rotate(180deg);
+}
+#results .visitBack:hover,
+.office .desk .visitBack:hover,
+.office .desk .originBack:hover {
+  color: var(--accent);
+  border-color: currentColor;
+}

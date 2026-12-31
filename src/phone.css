@@ -1,0 +1,952 @@
+/* Compact navigation. Preserve all desktop controls and native page history. */
+.appTabs,
+.phoneSearch,
+.phoneBack,
+.phoneDismiss,
+.phoneExecute,
+.shareLabel {
+  display: none;
+}
+.allSections {
+  display: grid;
+  gap: 0;
+}
+.allSections .sectionOwner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-block: 6px 22px;
+  font: 550 17px/1.6 var(--display);
+}
+.allSections .sectionOwner small {
+  display: block;
+  font: 400 14px/1.6 var(--ui);
+  color: var(--subtle);
+}
+.office .account .allSections :is(a, button) {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  min-height: 54px;
+  border: 0;
+  border-block-end: 1px solid var(--line);
+  padding: 6px;
+  background: none;
+  border-radius: 0;
+  font-size: 16px;
+  font-weight: 500;
+  gap: 14px;
+  color: var(--text);
+}
+.allSections svg {
+  color: var(--accent);
+  width: 21px;
+  height: 21px;
+}
+.office .allSections .groupLabel {
+  display: block;
+  color: var(--subtle);
+  padding: 18px 4px 6px;
+  font-size: 13px;
+}
+.allSections strong,
+.allSections a svg:nth-child(2) {
+  margin-inline-start: auto;
+}
+.allSections strong {
+  font-size: 14px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.office .account .allSections button:last-child,
+.office .account .allSections button:last-child svg {
+  color: light-dark(#922526, #ffa4a3);
+}
+.feeLine {
+  display: flex;
+  align-items: center;
+  gap: 4px 18px;
+  flex-wrap: wrap;
+  margin-block: 6px;
+  padding-block: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.feeLine bdi {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 800px) {
+  :root {
+    --phone-safe: env(safe-area-inset-bottom, 0px);
+    --phone-top: env(safe-area-inset-top, 0px);
+    --phone-bar: calc(65px + var(--phone-safe));
+    --phone-surface: light-dark(#fffdf8, #061b39);
+    scroll-padding-block: var(--phone-top) calc(16px + var(--phone-bar));
+  }
+  body {
+    padding: var(--phone-top) env(safe-area-inset-right, 0px) var(--phone-bar)
+      env(safe-area-inset-left, 0px);
+  }
+  body:has(.office) {
+    padding-bottom: 0;
+  }
+  body :is(button, a, summary, select, label) {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body :is(button, a, summary):active {
+    opacity: 0.79;
+  }
+  body :is(button, a, summary):focus-visible {
+    outline-offset: -3px;
+  }
+  body :is(input, textarea, select):not([type="checkbox"], [type="radio"]) {
+    font-size: 16px;
+  }
+  body
+    :is(
+      select,
+      input:not(
+        [type="checkbox"],
+        [type="radio"],
+        [type="hidden"],
+        [type="range"]
+      )
+    ) {
+    min-height: 44px;
+  }
+  body :is(.appTabs, .unitActions) {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  body .appTabs,
+  .office[data-role] .appTabs,
+  .inside .details .tools.unitActions {
+    display: grid;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 35;
+    background: var(--phone-surface);
+    color: light-dark(#536277, #b3c4dc);
+    padding: 0 max(4px, env(safe-area-inset-right)) var(--phone-safe)
+      max(4px, env(safe-area-inset-left));
+    border: 0;
+    border-top: 1px solid var(--line);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    box-shadow: 0 -5px 18px #000b2310;
+    gap: 0;
+  }
+  body:has(.office, .details .unitActions) > .appTabs,
+  html[data-keyboard] body .appTabs,
+  html[data-keyboard] .office[data-role] .appTabs {
+    display: none;
+  }
+  body .appTabs a,
+  .office[data-role] .appTabs a {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 64px;
+    gap: 4px;
+    font: 500 clamp(11px, 3.2vw, 13px)/1.35 var(--ui);
+    white-space: nowrap;
+    color: inherit;
+    text-decoration: none;
+    border: 0;
+    background: none;
+    padding: 0;
+    border-radius: 0;
+  }
+  body .appTabs svg {
+    width: 22px;
+    height: 22px;
+    stroke-width: 1.65;
+  }
+  body .appTabs a[aria-current],
+  .office[data-role] .appTabs a[aria-current] {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  body .appTabs a[aria-current] svg {
+    stroke-width: 2.1;
+  }
+  .appTabs a[aria-current]::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    inset-inline: 24%;
+    border-top: 3px solid currentColor;
+    border-radius: 0 0 3px 3px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .appTabs a svg {
+      transition: transform 0.15s ease-out;
+    }
+    .appTabs a:active svg {
+      transform: scale(0.88);
+    }
+    .appTabs a[aria-current]::before {
+      animation: tabMark 0.2s ease-out;
+    }
+    @keyframes tabMark {
+      from {
+        transform: scaleX(0.35);
+      }
+    }
+  }
+  /* Keep the search and first fold above the bottom tabs. */
+  body .estate .lifestyle {
+    min-height: max(602px, calc(100svh - var(--phone-bar) - var(--phone-top)));
+  }
+  .estate .member button:has(.userGlyph),
+  .innerHead .publicActions .accessLink {
+    display: none;
+  }
+  body .estate .member .addUnit,
+  body .estate .member .nh-toggle,
+  body .innerHead .publicActions button,
+  body .innerHead .publicActions .nh-toggle,
+  body .galleryStage :is(a, button),
+  body .listing .pin button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  body .estate .member {
+    gap: 3px;
+  }
+  body .estate .signature {
+    min-height: 48px;
+  }
+  body .innerHead {
+    min-height: 64px;
+    height: auto;
+  }
+  body .innerHead .publicActions {
+    gap: 2px;
+  }
+  body .innerHead .publicActions .publishLink {
+    display: none;
+  }
+  body .inside:not(:has(.office)) .crumb {
+    min-height: 48px;
+    padding-block: 2px;
+    margin-block: 0 10px;
+  }
+  body .inside .crumb :is(button, a),
+  body #results .visitBack {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  body #results .bar .addListing,
+  body #results :is(.layoutPick, .filterTags, .cardFacts) button,
+  body .filters button,
+  body .authCard :is(button, a),
+  body footer.bar button {
+    min-height: 44px;
+  }
+  body #results .tray {
+    bottom: calc(var(--phone-bar) + 10px);
+    padding-inline: 12px;
+    gap: 4px;
+    z-index: 9;
+    box-shadow: 0 5px 16px #000b2322;
+  }
+  body #results .tray button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  body .toast {
+    top: calc(10px + var(--phone-top));
+    z-index: 42;
+  }
+  body .listing .pin button {
+    border-radius: 50%;
+  }
+  body:has(.details .unitActions) {
+    padding-bottom: calc(72px + var(--phone-safe));
+  }
+  .inside .details .tools.unitActions {
+    padding: 9px max(12px, env(safe-area-inset-right))
+      calc(9px + var(--phone-safe)) max(12px, env(safe-area-inset-left));
+    grid-template-columns: minmax(0, 1fr) 48px 48px;
+    gap: 8px;
+  }
+  .inside .details .tools.unitActions button {
+    min-width: 0;
+    width: 100%;
+    height: 48px;
+    min-height: 48px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  .inside .details .tools.unitActions button:not(.primary) {
+    border: 1px solid var(--line);
+    color: var(--accent);
+  }
+  .inside .details .tools.unitActions button:not(.primary) span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .unitActions .copyLabel {
+    display: none;
+  }
+  .unitActions .shareLabel {
+    display: block;
+  }
+  .inside .details .tools.unitActions .primary {
+    order: -1;
+  }
+  .inside .details .unitInfo > .legalLink {
+    justify-content: center;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+  }
+  /* One header row, with search replacing the title only while editing. */
+  .office[data-role] {
+    min-height: calc(100svh - var(--phone-top));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+  .office[data-role] .workspace {
+    display: contents;
+  }
+  .office[data-role] > aside {
+    grid-row: 1;
+    grid-column: 1/-1;
+    position: static;
+    height: 64px;
+    min-width: 0;
+    padding: 0 12px;
+    background: var(--phone-surface);
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    overflow: visible;
+  }
+  .office[data-role] aside .brandrow {
+    height: 63px;
+    justify-content: start;
+    gap: 2px;
+    padding: 0;
+    border: 0;
+  }
+  .office[data-role] .brandrow button,
+  .office[data-role] aside .sidelinks,
+  .office[data-role] .officebar :is(.siteLink, .who, form, kbd),
+  .office[data-role] .desk > :is(.visitBack, .pathNav) {
+    display: none;
+  }
+  .office[data-role] .brandrow .phoneBack {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 46px;
+    margin-inline-start: -10px;
+    color: var(--text);
+  }
+  .office[data-role] .brandrow .officebrand {
+    display: inline-flex;
+    align-items: center;
+    height: 52px;
+    --brand-width: clamp(127px, 41vw, 182px);
+  }
+  .office[data-role] .officebar {
+    grid-row: 1;
+    grid-column: 2;
+    z-index: 3;
+    position: relative;
+    height: 63px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0;
+    min-height: 0;
+    padding: 0 5px;
+    background: var(--phone-surface);
+    border: 0;
+  }
+  .office[data-role] .officebar :is(.alarm, .nh-toggle, button) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 46px;
+    width: 44px;
+    min-height: 44px;
+    min-width: 44px;
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    padding: 0;
+    color: var(--text);
+  }
+  .office[data-role] .officebar .alarm b {
+    inset: 0 0 auto auto;
+  }
+  .office[data-role] .officebar .nh-toggle {
+    color: var(--accent);
+  }
+  .office[data-role] .officebar :is(button, .alarm) svg {
+    width: 21px;
+    height: 21px;
+  }
+  .office[data-role][data-searching="true"] .officebar {
+    grid-column: 1/-1;
+    gap: 6px;
+    padding-inline: 12px 4px;
+  }
+  .office[data-role][data-searching="true"]
+    .officebar
+    :is(.phoneSearch, .nh-toggle, .alarm) {
+    display: none;
+  }
+  .office[data-role][data-searching="true"] .officebar form {
+    display: flex;
+    flex: 1;
+    height: 46px;
+    min-width: 0;
+    padding: 0;
+    gap: 0;
+  }
+  .office[data-role][data-searching="true"] .officebar form > svg {
+    display: none;
+  }
+  .office[data-role] .officebar form input {
+    padding-inline: 12px;
+    min-width: 0;
+    width: 100%;
+  }
+  .office[data-role] .officebar form .phoneExecute {
+    color: var(--accent);
+  }
+  .office[data-role] .desk {
+    margin-block: 0;
+    grid-column: 1/-1;
+    grid-row: 2;
+    min-width: 0;
+    width: 100%;
+    padding: 16px clamp(12px, 3.8vw, 24px) calc(var(--phone-bar) + 24px);
+  }
+  .office[data-role] .desk .deskTitle {
+    margin-bottom: 14px;
+  }
+  .office[data-role] .desk .deskTitle .primary {
+    min-height: 44px;
+  }
+  .office[data-role]
+    .desk
+    :is(
+      .quickAdmin a,
+      .workTabs a,
+      .opTabs a,
+      .opFoot a,
+      .lanePick button,
+      .sectionTabs button,
+      .sectionTabs a,
+      .mobileOrder a,
+      .opFilters button,
+      .account .tools button,
+      .account .tools .ownerLink,
+      .account .jump,
+      .account .primary,
+      .deskTitle > a,
+      .account .outline,
+      .appointment summary,
+      .account .chatActions button,
+      .account .chatActions a,
+      .serviceRow,
+      .account .attachment label,
+      .grantSave button
+    ) {
+    min-height: 44px;
+  }
+  .office[data-role] .desk :is(.quickAdmin, .lanePick) {
+    gap: 7px;
+  }
+  .office[data-role] .desk :is(.workTabs, .opTabs, .sectionTabs) {
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 12px;
+  }
+  .office[data-role] .desk :is(.opTabs, .sectionTabs) :is(a, button) {
+    scroll-snap-align: start;
+  }
+  .office[data-role]
+    .desk
+    :is(select, input, textarea):not([type="checkbox"], [type="radio"]) {
+    font-size: 16px;
+  }
+  .office[data-role] .desk :is(input, select, textarea, button, a) {
+    scroll-margin-block: 10px;
+  }
+  .office[data-role] .desk .account .tools {
+    min-width: 0;
+  }
+  .office[data-role] .desk .account .tools > * {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+  .office[data-role] .desk .serviceDetail div > .profileName {
+    margin-inline-start: 0.35em;
+  }
+  .office[data-role] .desk .reviewSheet > .tools:has(.thumb) > a:has(.thumb) {
+    display: block;
+    flex: 0 0 calc((100% - 24px) / 3);
+    padding: 0;
+    max-width: calc((100% - 24px) / 3);
+    overflow: hidden;
+    border-radius: 7px;
+  }
+  .office[data-role] .desk .reviewSheet > .tools .thumb {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.18;
+    object-fit: cover;
+    display: block;
+    margin: 0;
+  }
+  .office[data-role] .desk .reviewSheet > .tools > b {
+    flex-basis: 100%;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .office[data-role] .desk .reviewSheet > .tools > a:not(:has(img)) {
+    min-height: 44px;
+    align-items: center;
+  }
+  .office[data-role] .desk .ownedUnit .tools {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .office[data-role] .desk .ownedUnit .tools :is(button, select, .ownerLink) {
+    min-width: 0;
+    max-width: none;
+    width: 100%;
+    min-height: 46px;
+    margin: 0;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.4;
+    padding: 7px;
+    font-size: 14px;
+  }
+  .office[data-role] .desk .ownedUnit .tools select {
+    order: -1;
+    font-size: 16px;
+  }
+  .office[data-role] .desk .ownedUnit .tools .jump {
+    order: -2;
+    background: var(--action);
+    color: var(--on-action);
+    border-color: transparent;
+  }
+  .office[data-role] .desk .ownedUnit .tools small {
+    grid-column: 1/-1;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .office[data-role] .desk .ownedUnit .tools .danger {
+    grid-column: 1/-1;
+    border: 0;
+    background: none;
+    justify-self: end;
+    width: auto;
+    padding-inline: 14px;
+  }
+
+  /* Rows keep the record link and every secondary action independently tappable. */
+  .office[data-role] .desk .ledger.linkedRow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 18px;
+    grid-template-rows: auto auto;
+    gap: 10px 7px;
+    padding: 15px 13px;
+    align-items: center;
+  }
+  .office[data-role] .desk .ledger.linkedRow .entity {
+    grid-column: 1/3;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 12px;
+  }
+  .office[data-role] .desk .ledger.linkedRow .entity > div {
+    min-width: 0;
+  }
+  .office[data-role] .desk .ledger.linkedRow .entity b {
+    font-size: 16px;
+    white-space: normal;
+    line-height: 1.5;
+  }
+  .office[data-role] .desk .ledger.linkedRow .entity small {
+    font-size: 13px;
+    white-space: normal;
+    line-height: 1.7;
+  }
+  .office[data-role] .desk .ledger.linkedRow .entity img {
+    width: 72px;
+    height: 62px;
+    border-radius: 7px;
+    flex: none;
+  }
+  .office[data-role] .desk .ledger.linkedRow > .ledgerValue {
+    display: block;
+    grid-row: 2;
+    font-size: 15px;
+    line-height: 1.4;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .office[data-role] .desk .ledger.linkedRow > .state {
+    grid-area: 2/2;
+    max-width: 130px;
+    width: auto;
+    white-space: normal;
+    justify-self: end;
+    font-size: 13px;
+  }
+  .office[data-role] .desk .ledger.linkedRow > svg {
+    grid-row: 1/3;
+    grid-column: 3;
+    color: var(--subtle);
+  }
+  .office[data-role] .desk .ledgerTabs {
+    padding: 8px;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 5px;
+    overflow: visible;
+  }
+  .office[data-role] .desk .ledgerTabs button:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+  .office[data-role] .desk .ledgerTabs button:nth-child(n + 3) {
+    grid-column: span 2;
+  }
+  .office[data-role] .desk .sectionTabs.ledgerTabs button {
+    padding: 4px;
+    white-space: normal;
+    justify-content: center;
+    line-height: 1.45;
+    min-height: 44px;
+    font-size: clamp(12px, 3.5vw, 14px);
+  }
+  .office[data-role] .desk .ledgerTabs button {
+    font-size: 14px;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .office[data-role] .desk .grantList .findrow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+  .office[data-role] .desk .grantList .findrow :is(input, select) {
+    width: 100%;
+    min-width: 0;
+  }
+  .office[data-role] .desk .grantList .findrow select {
+    grid-column: 1/-1;
+  }
+  .office[data-role] .desk .dataGrid .opRow.linkedRow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 16px 13px;
+    gap: 10px;
+  }
+  .office[data-role] .desk .opRow .field-title {
+    grid-column: 1/-1;
+    gap: 10px;
+  }
+  .office[data-role] .desk .opRow .field-title img {
+    width: 70px;
+    height: 60px;
+  }
+  .office[data-role] .desk .opRow .field-title b {
+    font-size: 16px;
+  }
+  .office[data-role] .desk .opRow .field-title small {
+    font-size: 13px;
+    white-space: normal;
+  }
+  .office[data-role] .desk .opRow.linkedRow > div:not(.field-title) {
+    font-size: 14px;
+    line-height: 1.5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+    min-width: 0;
+  }
+  .office[data-role]
+    .desk
+    .opRow.linkedRow
+    > div:not(.field-title, .field-action, .field-status):before {
+    font-size: 13px;
+  }
+  .office[data-role] .desk .opRow .field-price::after {
+    content: none;
+  }
+  .office[data-role] .desk .opRow.linkedRow > div.field-price::before {
+    content: "السعر بالجنيه";
+    flex-basis: 100%;
+  }
+  .office[data-role] .desk .opRow .field-price {
+    font-weight: 600;
+  }
+  .office[data-role] .desk .opRow .field-action {
+    margin-inline-start: 0;
+    color: var(--accent);
+  }
+  .office[data-role] .desk .opRow .field-status {
+    justify-self: start;
+  }
+  .office[data-role] .desk .opFoot {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .office[data-role] .desk .opFoot a {
+    padding-inline: 10px;
+  }
+  .office[data-role] .desk .account .chatActions {
+    gap: 8px;
+  }
+  .office[data-role]
+    .desk
+    .conversation
+    .writeMessage
+    :is(textarea, button.primary, label) {
+    min-height: 46px;
+  }
+  .office[data-role] .desk .conversation .writeMessage textarea {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .office[data-role] .desk .conversation .writeMessage .primary {
+    min-width: 46px;
+  }
+  .office[data-role][data-panel="chat"]:has(.conversation) .deskTitle {
+    display: none;
+  }
+  .office[data-role][data-panel="chat"] .desk .account > .hint {
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.5;
+  }
+  .office[data-role][data-panel="chat"]:has(.conversation) .desk {
+    padding: 8px 8px calc(var(--phone-bar) + 16px);
+    display: flex;
+    flex-direction: column;
+  }
+  .office[data-role][data-panel="chat"]:has(.conversation) .desk > .safe {
+    order: 2;
+    margin-top: 14px;
+  }
+  .office[data-role] .desk .account[data-section="chat"] {
+    display: flex;
+    flex-direction: column;
+  }
+  .office[data-role] .desk .account[data-section="chat"] > .conversation {
+    order: -1;
+  }
+  .office[data-role] .desk .chatStage {
+    display: flex;
+    flex-direction: column;
+    height: calc(
+      var(--phone-height, 100dvh) - var(--phone-top) - var(--phone-bar) - 82px
+    );
+    min-height: 385px;
+  }
+  .office[data-role] .desk .chatStage .messagesWindow {
+    flex: 1;
+    min-height: 0;
+  }
+  .office[data-role] .desk .chatStage .thread {
+    height: 100%;
+    min-height: 0;
+  }
+  .office[data-role] .desk .chatStage .chatHeading button {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+  .office[data-role] .desk .chatStage .writeMessage textarea {
+    max-height: 90px;
+  }
+  html[data-keyboard] .office[data-role] .desk .chatStage:focus-within {
+    min-height: 285px;
+    height: calc(var(--phone-height, 100dvh) - 12px - var(--phone-top));
+  }
+  html[data-keyboard]
+    .office[data-role]
+    .desk
+    .chatStage:focus-within
+    .partyLinks {
+    display: none;
+  }
+  .office[data-role] .desk .pipeline :is(.agentBar button, .pipeToggle) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .office[data-role] .desk .agentBar select {
+    min-width: 0;
+  }
+  .office[data-role] .desk .workTabs > a {
+    min-height: 44px;
+  }
+  .office[data-role] .desk .grantList .findrow label {
+    width: 100%;
+    min-width: 0;
+  }
+  .office[data-role] .desk .grantList .findrow label input {
+    flex: 1;
+    min-width: 0;
+  }
+  .office[data-role] .desk .serviceReport tbody th small {
+    display: inline;
+    margin-inline-start: 4px;
+  }
+  .office[data-role] .desk .feeLine {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    font-size: 13px;
+    color: var(--subtle);
+  }
+  .office[data-role] .desk .feeLine strong {
+    grid-column: 1/-1;
+    font-size: 15px;
+    color: var(--text);
+  }
+  .office[data-role] .desk .feeLine bdi {
+    display: block;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text);
+  }
+  .office[data-role] .desk .feeLine span:last-child bdi {
+    color: var(--accent);
+  }
+  @media (max-width: 360px) {
+    .office[data-role] .desk .feeLine {
+      grid-template-columns: 1fr;
+    }
+    .office[data-role] .desk .feeLine span {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  }
+  .office[data-role] .desk .conversation .writeMessage:focus-within {
+    outline: 1px solid var(--accent);
+    outline-offset: -1px;
+  }
+  .office[data-role] .desk .account .tools.visitForm input {
+    min-width: 0;
+    width: 100%;
+  }
+}
+@media (max-width: 620px) {
+  .office[data-role] .desk .serviceReport table,
+  .office[data-role] .serviceReport tbody {
+    display: block;
+    width: 100%;
+  }
+  .office[data-role] .serviceReport thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .office[data-role] .serviceReport tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 6px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+  .office[data-role] .serviceReport tbody tr th {
+    grid-column: 1/-1;
+    width: auto;
+    text-align: start;
+    font-size: 15px;
+    color: inherit;
+  }
+  .office[data-role] .serviceReport tbody :is(th, td) {
+    display: block;
+    min-width: 0;
+    white-space: normal;
+    border: 0;
+    padding: 0;
+    text-align: start;
+  }
+  .office[data-role] .serviceReport tbody td {
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .office[data-role] .serviceReport tbody td:before {
+    content: attr(data-label);
+    display: block;
+    font-size: 13px;
+    color: var(--subtle);
+    font-weight: 400;
+  }
+  .office[data-role] .serviceReport .paymentFilters {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .office[data-role] .serviceReport .paymentFilters select {
+    width: 100%;
+  }
+  .office[data-role] .desk .balances {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 14px;
+  }
+  .office[data-role] .desk .balances > div:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 360px) {
+  .office[data-role] .brandrow .officebrand {
+    --brand-width: 124px;
+  }
+  .office[data-role] .officebar {
+    padding-inline: 0 3px;
+  }
+  .office[data-role] .desk .ownedUnit .tools .ownerLink {
+    font-size: 13px;
+  }
+  .office[data-role] .serviceReport tbody tr {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .office[data-role] .serviceReport tbody td {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+}

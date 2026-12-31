@@ -1,0 +1,524 @@
+.office .sidelinks .installNour {
+  color: var(--text);
+  justify-content: flex-start;
+  margin-top: 8px;
+}
+.office[data-admin="true"] {
+  --page: light-dark(#f4f6f9, #101722);
+  --panel: light-dark(white, #1c2736);
+  --soft: light-dark(#f7f9fc, #16202d);
+  --line: light-dark(#dae0e8, #303e50);
+  --text: light-dark(#18273c, #eff3f9);
+  --subtle: light-dark(#516279, #a9b8cb);
+  --tint: light-dark(#eaf0f7, #263549);
+  --btn: var(--tint);
+  --action: light-dark(#102745, #edce92);
+  --accent: light-dark(#835912, #edce92);
+  background: var(--page);
+}
+.office[data-admin="true"] aside,
+.office[data-admin="true"] .officebar {
+  background: light-dark(white, #131d2a);
+}
+.office[data-admin="true"] .officebar {
+  min-height: 64px;
+  height: auto;
+  padding-block: 9px;
+}
+.office[data-admin="true"] .sidelinks a,
+.office[data-admin="true"] .sidelinks button {
+  font-size: 13px;
+  font-weight: 540;
+}
+.office[data-admin="true"] .sidelinks a[aria-current] {
+  background: var(--tint);
+  color: var(--text);
+  font-weight: 700;
+}
+.office[data-admin="true"] .sidelinks a[aria-current] svg {
+  color: var(--accent);
+}
+.office[data-admin="true"] .sidelinks strong {
+  background: var(--tint);
+  font-weight: 550;
+  font-size: 12px;
+}
+.office[data-admin="true"] .desk {
+  max-width: 1800px;
+  padding-inline: 2.35%;
+}
+.office[data-admin="true"] .deskTitle h1 {
+  font-size: 25px;
+  font-weight: 680;
+}
+.office[data-admin="true"] .deskTitle {
+  margin-bottom: 10px;
+}
+.office[data-admin="true"] .officebar input,
+.office[data-admin="true"] .officebar form {
+  background: var(--page);
+}
+.workTabs,
+.pipeControls,
+.pipeControls label,
+.agentBar,
+.buyer,
+.ticketMeta,
+.ticketBody small,
+.lane h2,
+.visitTime,
+.lanePick {
+  display: flex;
+  align-items: center;
+}
+.workTabs {
+  gap: 32px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.office .workTabs a {
+  padding: 10px 2px 12px;
+  color: var(--subtle);
+  font-weight: 550;
+  font-size: 14px;
+  gap: 9px;
+  position: relative;
+  white-space: nowrap;
+}
+.office .workTabs a:is([aria-current], :hover) {
+  color: var(--accent);
+}
+.office .workTabs a[aria-current]:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 4px;
+}
+.office[data-admin="true"] .desk nav.quickAdmin {
+  gap: 10px;
+  margin: 0 0 18px;
+}
+.office[data-admin="true"] .desk nav.quickAdmin a {
+  font-size: 13px;
+  padding: 7px 12px;
+  min-height: 38px;
+  border-radius: 8px;
+  font-weight: 580;
+}
+.office[data-admin="true"] .desk nav.quickAdmin a:not(:first-child) {
+  background: var(--panel);
+}
+.office[data-admin="true"] .desk nav.quickAdmin a:last-child {
+  margin-inline-start: auto;
+}
+.office[data-admin="true"] .desk nav.quickAdmin a:hover {
+  border-color: var(--accent);
+}
+.pipeControls {
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.office .pipeline .pipeControls :is(select, button, label) {
+  width: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font: 520 13px/1.6 var(--ui);
+  min-height: 41px;
+  padding: 6px 12px;
+  gap: 8px;
+  cursor: pointer;
+}
+.office .pipeline .pipeControls label {
+  width: clamp(235px, 25vw, 380px);
+  cursor: text;
+}
+.office .pipeline .pipeControls input {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0;
+  height: 25px;
+  font-size: 13px;
+}
+.office .pipeline .pipeControls label:focus-within {
+  outline: 2px solid var(--accent);
+}
+.office .pipeline .pipeControls label svg,
+.pipeControls > span {
+  color: var(--subtle);
+}
+.pipeControls > span {
+  margin-inline-start: auto;
+  font-size: 13px;
+}
+.office .pipeline .pipeControls button:is(:hover, [aria-pressed="true"]) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.lanes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+}
+.lane {
+  min-width: 0;
+  --stage: light-dark(#3777ba, #80b7ff);
+  background: light-dark(#e8edf3, #0d141f);
+  padding: 0 9px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.lane:nth-child(2) {
+  --stage: light-dark(#8653b6, #b5a0ef);
+}
+.lane:nth-child(3) {
+  --stage: light-dark(#bb781b, #eabb68);
+}
+.lane:nth-child(4) {
+  --stage: light-dark(#167865, #5bc7ab);
+}
+.office .lane h2 {
+  gap: 9px;
+  padding: 13px 5px;
+  font: 650 14px/1.7 var(--ui);
+}
+.lane h2 i {
+  border-radius: 3px;
+  background: var(--stage);
+  width: 9px;
+  height: 9px;
+}
+.lane h2 b {
+  margin-inline-start: auto;
+  font-size: 12px;
+  background: color-mix(in srgb, var(--stage) 14%, transparent);
+  color: var(--stage);
+  border-radius: 6px;
+  padding: 1px 8px;
+}
+.lane > p,
+.emptyPipeline {
+  text-align: center;
+  padding-block: 36px;
+  color: var(--subtle);
+}
+.emptyPipeline button {
+  margin: auto;
+  color: var(--accent);
+}
+.ticket {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px #08111e09;
+}
+.ticket + .ticket {
+  margin-top: 10px;
+}
+.ticket:hover,
+.ticket:focus-within {
+  border-color: var(--stage);
+}
+.office .pipeline .ticketTop {
+  display: block;
+  color: var(--text);
+  outline-offset: -3px;
+}
+.ticketPhoto {
+  margin: 7px 7px 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  height: clamp(88px, 7.6vw, 137px);
+  background: var(--tint);
+}
+.ticketPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ticketPhoto b {
+  position: absolute;
+  bottom: 7px;
+  right: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+  background: #081628da;
+  padding: 2px 8px;
+  border-radius: 5px;
+}
+.pipeline[data-photos="false"] .ticketPhoto {
+  display: none;
+}
+.ticketBody {
+  padding: 10px 12px 12px;
+}
+.ticketMeta {
+  justify-content: space-between;
+  color: var(--subtle);
+  font-size: 11px;
+}
+.ticketMeta span {
+  font: 550 12px var(--ui);
+}
+.ticketBody h3 {
+  font: 650 14px/1.7 var(--ui);
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 3px;
+  overflow-wrap: anywhere;
+  margin: 5px 0;
+}
+.ticketBody h3 svg {
+  color: var(--subtle);
+  margin-top: 3px;
+}
+.ticketBody small {
+  gap: 4px;
+  font-size: 12px;
+  color: var(--subtle);
+}
+.buyer {
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 12px;
+  font-weight: 540;
+  overflow-wrap: anywhere;
+  flex-wrap: wrap;
+}
+.buyer i {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  background: var(--tint);
+  border-radius: 50%;
+  color: var(--stage);
+  font-style: normal;
+}
+.buyer span {
+  font-size: 11px;
+  color: var(--stage);
+  margin-inline-start: auto;
+}
+.visitTime {
+  gap: 7px;
+  margin-top: 8px;
+  color: var(--stage);
+  font-size: 12px;
+}
+.agentBar {
+  border-top: 1px solid var(--line);
+  padding: 5px 10px;
+  justify-content: space-between;
+  gap: 5px;
+  min-height: 45px;
+  color: var(--subtle);
+}
+.office .pipeline .agentBar a {
+  font-size: 12px;
+  gap: 5px;
+  min-height: 34px;
+  overflow-wrap: anywhere;
+}
+.agentBar a:last-child {
+  color: var(--accent);
+  white-space: nowrap;
+}
+.office .pipeline .agentBar select {
+  font-size: 13px;
+  min-width: 0;
+  min-height: 36px;
+  padding: 4px;
+  color: var(--text);
+  border: none;
+  background: var(--panel);
+}
+.office .pipeline .agentBar button {
+  min-height: 34px;
+  min-width: 34px;
+  background: var(--action);
+  color: var(--on-action);
+  border-radius: 7px;
+}
+.lanePick {
+  display: none;
+}
+@media (min-width: 801px) and (max-width: 1220px) {
+  .lanes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ticketPhoto {
+    height: 128px;
+  }
+}
+@media (max-width: 980px) {
+  .office[data-admin="true"] .desk nav.quickAdmin a:last-child {
+    margin-inline-start: 0;
+  }
+  .office[data-admin="true"] .desk nav.quickAdmin {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 800px) {
+  .office[data-admin="true"] .desk {
+    padding-inline: 14px;
+  }
+  .office[data-admin="true"] .deskTitle h1 {
+    font-size: 21px;
+  }
+  .office[data-admin="true"] .desk nav.quickAdmin {
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+  .office[data-admin="true"] .desk nav.quickAdmin a {
+    padding: 6px 3px;
+    font-size: 12px;
+  }
+  .workTabs {
+    gap: 18px;
+    margin-bottom: 12px;
+  }
+  .office .workTabs a {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .office .pipeline .pipeControls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 7px;
+  }
+  .office .pipeline .pipeControls label {
+    width: 100%;
+    grid-column: 1/-1;
+  }
+  .office .pipeline .pipeControls select {
+    min-width: 0;
+    width: 100%;
+  }
+  .pipeControls > span {
+    margin: auto;
+  }
+  .lanePick {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin: 0 0 10px;
+    background: var(--soft);
+    padding: 4px;
+    border-radius: 10px;
+  }
+  .lanePick button {
+    font-size: 12px;
+    min-height: 38px;
+    color: var(--subtle);
+  }
+  .lanePick button[aria-pressed="true"] {
+    background: var(--tint);
+    border-radius: 7px;
+    color: var(--text);
+  }
+  .lanes {
+    display: block;
+  }
+  .lane[data-selected="false"] {
+    display: none;
+  }
+  .ticketPhoto {
+    height: 135px;
+  }
+  .office .pipeline .agentBar :is(button, a) {
+    min-height: 42px;
+  }
+  .office .pipeline .agentBar button {
+    width: 42px;
+  }
+}
+@media (max-width: 390px) {
+  .workTabs {
+    gap: 14px;
+  }
+  .office .workTabs a {
+    font-size: 12px;
+  }
+  .workTabs svg {
+    display: none;
+  }
+}
+@media (min-width: 901px) and (max-width: 1240px) {
+  .estate .links .installNour {
+    display: none;
+  }
+}
+.office .pipeline .pipeControls .pipeToggle {
+  display: none;
+}
+@media (max-width: 800px) {
+  .office .pipeline .pipeControls .pipeToggle {
+    display: flex;
+    width: 43px;
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: end;
+    position: relative;
+  }
+  .office .pipeline .pipeControls .pipeToggle b {
+    position: absolute;
+    top: -5px;
+    left: -4px;
+    background: var(--action);
+    color: var(--on-action);
+    border-radius: 50%;
+    width: 17px;
+  }
+  .office .pipeline .pipeControls label {
+    grid-row: 1;
+    width: calc(100% - 51px);
+  }
+  .office
+    .pipeline
+    .pipeControls[data-expanded="false"]
+    > :not(label, .pipeToggle) {
+    display: none;
+  }
+  .office .pipeline .pipeControls {
+    margin-bottom: 10px;
+  }
+  .office .pipeline .lane > h2 {
+    display: none;
+  }
+  .office .pipeline .lane {
+    padding: 0;
+    border: none;
+  }
+  .office .ticketPhoto {
+    height: 108px;
+  }
+  .office .desk .pipeline .ticketBody {
+    padding-block: 7px;
+  }
+  .office[data-admin="true"] .desk:has(.pipeline) .deskTitle {
+    margin-bottom: 0;
+  }
+  .office[data-admin="true"] .desk:has(.pipeline) nav.quickAdmin {
+    margin-bottom: 10px;
+  }
+}
+@media (min-width: 901px) and (max-width: 1240px) {
+  .lifestyle .links .installNour {
+    display: none;
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "Nour House | نور هاوس",
+  "short_name": "Nour House",
+  "start_url": "/",
+  "display": "standalone",
+  "lang": "ar",
+  "dir": "rtl",
+  "background_color": "#011234",
+  "theme_color": "#011234",
+  "icons": [
+    {
+      "src": "/192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "id": "/",
+  "scope": "/",
+  "description": "تصفّح عقارات مصر وتابع طلبات التواصل والمعاينات مع نور هاوس.",
+  "shortcuts": [
+    {
+      "name": "كل العقارات",
+      "url": "/page/list"
+    },
+    {
+      "name": "المفضلة",
+      "url": "/page/favorites"
+    },
+    {
+      "name": "لوحة التحكم",
+      "url": "/page/home"
+    }
+  ]
+}
