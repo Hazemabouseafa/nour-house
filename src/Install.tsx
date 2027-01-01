@@ -46,7 +46,7 @@ async function promptInstall(router: ReturnType<typeof useRouter>) {
 export function InstallButton() {
   const router = useRouter();
   const mode = useInstallation();
-  if (mode === "installed") return null;
+  if (import.meta.env.MODE === "showcase" || mode === "installed") return null;
   return (
     <button
       type="button"

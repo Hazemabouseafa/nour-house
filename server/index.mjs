@@ -580,6 +580,33 @@ const server = createServer(async (req, res) => {
       return send({}, 404);
     }
     if (!demo && path.startsWith("/training/")) return send({}, 404);
+    if (path === "/showcase" || path.startsWith("/showcase/")) {
+      res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive");
+      res.setHeader("Referrer-Policy", "no-referrer");
+      if (!["GET", "HEAD"].includes(req.method)) return send({}, 405);
+      if (path === "/showcase") {
+        res.writeHead(308, { Location: "/showcase/" });
+        return res.end();
+      }
+      if (path === "/showcase/") {
+        // A separate static build. No user sessions, form posts or API connections.
+        res.setHeader(
+          "Content-Security-Policy",
+          "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+        );
+        return send(
+          await readFile("dist/client/showcase/index.html"),
+          200,
+          types[".html"],
+        );
+      }
+      if (
+        !/^\/showcase\/(?:assets|tours|docs)\/[a-zA-Z0-9_.-]+\.(?:webp|js|css|woff2|png|jpg)$/.test(
+          path,
+        )
+      )
+        return send({}, 404);
+    }
     if (!["GET", "HEAD"].includes(req.method)) return send({}, 405);
     if (path === "/robots.txt")
       return send(

@@ -2,6 +2,17 @@ import { seed } from "./training-listings.mjs";
 import { it, expect } from "vitest";
 import { apply, initial, project } from "./domain.mjs";
 import { defaults } from "./cms.mjs";
+it("shows the new slogan for new and existing default covers without overwriting a custom heading", () => {
+  const s = initial();
+  expect(project(s, null).content.hero.title).toBe("من المالك مباشرة");
+  s.content = {
+    ...defaults,
+    hero: { ...defaults.hero, title: "لكل بيت نوره." },
+  };
+  expect(project(s, null).content.hero.title).toBe("من المالك مباشرة");
+  s.content.hero.title = "عنوان خاص";
+  expect(project(s, null).content.hero.title).toBe("عنوان خاص");
+});
 const admin = { id: "admin", role: "admin" };
 const data = {
   ...defaults,

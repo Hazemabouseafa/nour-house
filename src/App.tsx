@@ -50,6 +50,9 @@ import {
 import { Estate } from "./Estate";
 import { money, api } from "./shared";
 import { areaLabel, kinds } from "./catalog";
+const showcase = import.meta.env.MODE === "showcase";
+const savedKey = showcase ? "nh-preview-hearts" : "hearts";
+const layoutKey = showcase ? "nh-preview-list" : "nh-list";
 const Account = lazy(() => import("./Account"));
 type Item = Record<string, any>;
 const blank = {
@@ -195,6 +198,7 @@ function Home({
     if (lastNote.current && latest !== lastNote.current) {
       toast("عندك إشعار جديد");
       if (
+        !showcase &&
         document.hidden &&
         !s.pushKey &&
         "Notification" in window &&
@@ -211,7 +215,7 @@ function Home({
     lastNote.current = latest;
   }, [s?.notes]);
   useEffect(() => {
-    if ("serviceWorker" in navigator)
+    if (!showcase && "serviceWorker" in navigator)
       navigator.serviceWorker
         .register("/sw.js", { updateViaCache: "none" })
         .catch(() => {});
@@ -219,7 +223,7 @@ function Home({
   useEffect(() => {
     let off = () => {},
       stop = false;
-    if (me)
+    if (me && !showcase)
       import("socket.io-client").then(({ io }) => {
         if (stop) return;
         const c = io({ transports: ["websocket"] });
@@ -235,7 +239,11 @@ function Home({
   }, [me?.id]);
   useEffect(() => {
     try {
-      like(JSON.parse(localStorage.getItem("hearts") || "[]"));
+      like(
+        JSON.parse(
+          (showcase ? sessionStorage : localStorage).getItem(savedKey) || "[]",
+        ),
+      );
     } catch {}
     if (initial)
       api("action", { action: "view", id: initial.id }).catch(() => {});
@@ -276,7 +284,10 @@ function Home({
       ? likes.filter((x) => x !== id)
       : likes.concat(id);
     like(next);
-    localStorage.setItem("hearts", JSON.stringify(next));
+    (showcase ? sessionStorage : localStorage).setItem(
+      savedKey,
+      JSON.stringify(next),
+    );
     toast(
       next.includes(id) ? "اتحفظ في مفضلة الجهاز" : "تمت الإزالة من المفضلة",
     );
@@ -321,13 +332,13 @@ function Home({
   useEffect(() => {
     try {
       if (compact === undefined)
-        setCompact(localStorage.getItem("nh-list") === "rows");
+        setCompact(localStorage.getItem(layoutKey) === "rows");
     } catch {}
   }, []);
   function layout(rows: boolean) {
     setCompact(rows);
     try {
-      localStorage.setItem("nh-list", rows ? "rows" : "grid");
+      localStorage.setItem(layoutKey, rows ? "rows" : "grid");
     } catch {}
   }
   const results = useMemo(
@@ -893,7 +904,10 @@ function Home({
                           onClick={() =>
                             task(async () => {
                               const link =
-                                location.origin + "/property/" + unit.id;
+                                location.origin +
+                                (showcase ? "/showcase/#" : "") +
+                                "/property/" +
+                                unit.id;
                               if (
                                 navigator.share &&
                                 matchMedia("(max-width: 800px)").matches

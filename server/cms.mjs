@@ -14,11 +14,16 @@ export const defaults = {
 export function publishedContent(content) {
   if (!content) return defaults;
   const old = content.hero;
-  if (old?.image !== "/estate.webp") return content;
+  if (old?.image !== "/estate.webp")
+    return old?.title === "لكل بيت نوره."
+      ? { ...content, hero: { ...old, title: defaultHero.title } }
+      : content;
   return {
     ...content,
     hero: {
-      title: old.title === "بيتك على مزاجك." ? defaultHero.title : old.title,
+      title: ["بيتك على مزاجك.", "لكل بيت نوره."].includes(old.title)
+        ? defaultHero.title
+        : old.title,
       summary:
         old.summary === "اختار عقارك في مصر وتواصل مع المالك مباشرة."
           ? ""

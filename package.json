@@ -4,7 +4,8 @@
   "scripts": {
     "test": "vitest run",
     "test:flow": "node test-flow.mjs",
-    "build": "vite build",
+    "build": "vite build && node showcase/build.mjs",
+    "test:showcase": "node test-showcase.cjs",
     "start": "node server/index.mjs",
     "check": "tsc --noEmit",
     "demo": "node server/demo.mjs"

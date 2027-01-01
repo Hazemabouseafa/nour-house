@@ -121,12 +121,17 @@ function input(
     </label>
   );
 }
+function fileUrl(id: string) {
+  return import.meta.env.MODE === "showcase"
+    ? "/showcase/docs/" + id + ".webp"
+    : "/api/file/" + id;
+}
 function link(x: string, i: number) {
   return (
     <a
       className="link"
       key={x}
-      href={"/api/file/" + x}
+      href={fileUrl(x)}
       target="_blank"
       rel="noreferrer"
     >
@@ -954,7 +959,7 @@ export default function Account({
           onClick={() =>
             task(async () => {
               await api("auth/sign-out", {});
-              location.assign("/");
+              location.assign(s.showcase ? "/showcase/" : "/");
             })
           }
         >
@@ -1616,12 +1621,12 @@ export default function Account({
                             )}
                           {x.attachment && (
                             <a
-                              href={"/api/file/" + x.attachment}
+                              href={fileUrl(x.attachment)}
                               target="_blank"
                               rel="noreferrer"
                             >
                               <img
-                                src={"/api/file/" + x.attachment}
+                                src={fileUrl(x.attachment)}
                                 alt="عرض الصورة المرفقة"
                                 onLoad={() => {
                                   if (pinned.current) bottom();
@@ -1945,12 +1950,15 @@ export default function Account({
       {panel === "notes" && (
         <>
           <p>
-            {s.pushKey
-              ? "اشترك لتصلك تنبيهات عامة على هذا الجهاز حتى بعد إغلاق الموقع."
-              : "الإشعارات متاحة أثناء فتح الموقع في الخلفية فقط."}
+            {s.showcase
+              ? "إشعارات العرض بتظهر هنا بس."
+              : s.pushKey
+                ? "اشترك لتصلك تنبيهات عامة على هذا الجهاز حتى بعد إغلاق الموقع."
+                : "الإشعارات متاحة أثناء فتح الموقع في الخلفية فقط."}
           </p>
           <button
-            disabled={busy}
+            hidden={!!s.showcase}
+            disabled={busy || !!s.showcase}
             onClick={() =>
               task(async () => {
                 if (

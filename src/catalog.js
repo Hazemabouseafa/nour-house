@@ -21,7 +21,7 @@ export const regions = [
 ];
 export const kinds = ["شقة", "فيلا", "شاليه", "أرض", "تجاري", "إداري", "ساحلي"];
 export const defaultHero = {
-  title: "لكل بيت نوره.",
+  title: "من المالك مباشرة",
   summary: "",
   linkText: "استكشف العقارات",
   image: "/dusk.webp",

@@ -169,7 +169,7 @@ export function Estate({
             <h1>
               {hero.title === defaultHero.title ? (
                 <>
-                  <span>لكل بيت</span> <em>نوره.</em>
+                  <span>من المالك</span> <em>مباشرة</em>
                 </>
               ) : (
                 hero.title

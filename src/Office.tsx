@@ -485,7 +485,7 @@ export function Office({
         onClick={() =>
           task(async () => {
             await api("auth/sign-out", {});
-            location.assign("/");
+            location.assign(s.showcase ? "/showcase/" : "/");
           })
         }
       >
