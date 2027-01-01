@@ -1,3 +1,4 @@
+import { googleSettings, googleOptions } from "./google.mjs";
 import { mkdirSync, existsSync, writeFileSync, readFileSync } from "node:fs";
 import { randomBytes, createCipheriv, createDecipheriv } from "node:crypto";
 import { sql } from "drizzle-orm";
@@ -79,7 +80,36 @@ export async function syncPhone(tx, person, approve) {
     "الرقم مرتبط بحساب آخر أو يحتاج إلى مراجعة. تحقّق من بيانات المالك أو المشتري.",
   );
 }
+const google = demo ? null : googleSettings(process.env);
+export const googleEnabled = !!google;
+async function hasTwoFactors(id) {
+  const { rows } = await pool.query(
+    'SELECT "twoFactorEnabled" FROM "user" WHERE id=$1',
+    [id],
+  );
+  return !rows.length || !!rows[0].twoFactorEnabled;
+}
+export async function googleState(session) {
+  if (!googleEnabled) return null;
+  if (!session) return { enabled: true };
+  const { rows } = await pool.query(
+    'SELECT "providerId" FROM account WHERE "userId"=$1',
+    [session.user.id],
+  );
+  const linked = rows.some((a) => a.providerId === "google");
+  return {
+    enabled: true,
+    linked,
+    hasPassword: rows.some((a) => a.providerId === "credential"),
+    mfa: !!session.user.twoFactorEnabled,
+    setup:
+      linked && !session.user.signupKind
+        ? { name: session.user.name, email: session.user.email }
+        : null,
+  };
+}
 const authOptions = {
+  ...googleOptions(google, origin, hasTwoFactors),
   database: pool || new DatabaseSync(root + "/auth.db"),
   secret: secret("BETTER_AUTH_SECRET"),
   baseURL: origin,
@@ -213,7 +243,7 @@ export async function storageReady(launch = false) {
   }
 }
 await storageReady();
-export async function run(session, fn, write = false, role) {
+export async function run(session, fn, write = false, role, enrollment) {
   return db.transaction(async (tx) => {
     const { rows } = await tx.execute(
       write
@@ -237,18 +267,35 @@ export async function run(session, fn, write = false, role) {
         if (Object.values(demos).some((v) => v.id === person.id))
           person.sample = true;
     let u = session && state.people.find((x) => x.id === session.user.id);
+    if (enrollment)
+      check(
+        !demo && googleEnabled && write && session && !u,
+        "تم إعداد الحساب بالفعل",
+      );
     if (session && !u && write) {
+      let profile = session.user;
+      if (enrollment) {
+        const { rows: updated } =
+          await tx.execute(sql`UPDATE "user" SET "signupKind"=${enrollment.signupKind}, "pendingPhone"=${enrollment.pendingPhone},name=${enrollment.name}
+         WHERE id=${profile.id} AND "signupKind" IS NULL AND "emailVerified"=true AND EXISTS (SELECT 1 FROM account WHERE "userId"=${profile.id} AND "providerId"='google') RETURNING id`);
+        check(updated.length === 1, "أعد تسجيل الدخول بحساب Google.");
+        profile = { ...profile, ...enrollment };
+      }
+      if (!demo)
+        check(
+          ["owner", "buyer"].includes(profile.signupKind) &&
+            numberForUser(profile),
+          "أكمل بيانات الحساب أولًا",
+        );
       u = {
         id: session.user.id,
-        name: session.user.name,
-        email: session.user.email,
+        name: profile.name,
+        email: profile.email,
         role:
-          (demo ? role : session.user.signupKind) === "owner"
-            ? "owner"
-            : "buyer",
+          (demo ? role : profile.signupKind) === "owner" ? "owner" : "buyer",
         ...(!demo
           ? {
-              phone: numberForUser(session.user)?.slice(2) || "",
+              phone: numberForUser(profile)?.slice(2) || "",
               verifiedMobile: !!session.user.phoneNumberVerified,
             }
           : {}),

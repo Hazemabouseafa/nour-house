@@ -12,6 +12,8 @@ services:
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Provide a separate authentication secret}
       DATABASE_URL: postgresql://nour:${POSTGRES_PASSWORD:?Use a random hexadecimal password}@database:5432/nour
       CLAMD_HOST: scanner
+      GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID:-}"
+      GOOGLE_CLIENT_SECRET: "${GOOGLE_CLIENT_SECRET:-}"
       SMTP_HOST: "${SMTP_HOST:-}"
       SMTP_PORT: "${SMTP_PORT:-}"
       SMTP_USER: "${SMTP_USER:-}"

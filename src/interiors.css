@@ -993,3 +993,84 @@ footer.bar {
     scroll-margin-block: 100px;
   }
 }
+
+.googleEntry {
+  display: grid;
+  gap: 13px;
+}
+body .inside .googleButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 12px;
+  border-radius: 10px;
+  background: #f2f2f2;
+  color: #1f1f1f;
+  min-height: 48px;
+  width: 100%;
+  border: 1px solid transparent;
+  font: 500 15px/1.6 var(--ui);
+  cursor: pointer;
+}
+body .inside .googleButton:hover {
+  background: #e8eaed;
+  color: #1f1f1f;
+  border-color: #747775;
+}
+body .inside .googleButton:disabled {
+  cursor: progress;
+  opacity: 0.65;
+}
+.googleButton img,
+.googleIdentity img {
+  display: block;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+}
+.authOr {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--subtle);
+}
+.authOr::before,
+.authOr::after {
+  content: "";
+  height: 1px;
+  background: var(--rule);
+  flex: 1;
+}
+.googleIdentity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  font-size: 15px;
+}
+.googleIdentity bdi,
+.googleLink bdi {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.googleLink {
+  overflow-wrap: anywhere;
+}
+.googleLink .googleButton {
+  max-width: 370px;
+}
+.inside .googleEnrollment {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 520px;
+  min-width: 0;
+  padding-inline: clamp(12px, 4vw, 30px);
+}
+.inside .googleEnrollment:before {
+  display: none;
+}

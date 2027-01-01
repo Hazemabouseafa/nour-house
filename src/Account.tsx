@@ -1,3 +1,9 @@
+import {
+  GoogleButton,
+  GoogleLink,
+  GoogleEnrollment,
+  GooglePassword,
+} from "./GoogleAccess";
 import { cardImage } from "./catalog";
 import {
   useVisitState,
@@ -192,6 +198,15 @@ export default function Account({
   }, [panel]);
   const login = panel === "login",
     test = s?.demo;
+  useEffect(() => {
+    if (panel === "home" && params.get("google") === "ok" && u) {
+      router.history.replace(
+        sel && u.role === "buyer"
+          ? "/property/" + encodeURIComponent(sel)
+          : "/page/home",
+      );
+    }
+  }, [panel, params.get("google"), u?.id, sel, router]);
   function nav(k: string, text: string, id = "") {
     return (
       <button
@@ -549,6 +564,10 @@ export default function Account({
         <p>{s?.fee?.text} مراجعة المستندات لا تمثل ضمانًا للملكية.</p>
       </div>
     );
+  if (s?.google?.setup)
+    return (
+      <GoogleEnrollment google={s.google} unit={sel} {...{ task, busy }} />
+    );
   if (!test && s?.needsProfile && panel !== "security")
     return (
       <div className="stack authCard">
@@ -654,6 +673,9 @@ export default function Account({
     return (
       <div className="stack authCard">
         <h1>{login ? "تسجيل الدخول" : "إنشاء حساب"}</h1>
+        {s?.google?.enabled && !u && (
+          <GoogleButton {...{ params, busy, task }} unit={sel} />
+        )}
         {test && (
           <div className="hint">
             <b>جرّب دورًا بحساب محلي</b>
@@ -829,6 +851,17 @@ export default function Account({
         </button>
       </div>
     );
+  if (panel === "security" && u && s?.google?.linked && !s.google.hasPassword)
+    return (
+      <GooglePassword
+        {...{ task, busy }}
+        done={async () => {
+          await refetch();
+          open("profile");
+          toast("تم حفظ كلمة المرور");
+        }}
+      />
+    );
   if (panel === "otp" || panel === "security")
     return (
       <form
@@ -857,6 +890,12 @@ export default function Account({
         }}
       >
         <h2>التحقق بخطوتين</h2>
+        {panel === "security" && s?.google?.linked && (
+          <p>
+            بعد تفعيل التحقق بخطوتين سجّل الدخول بكلمة المرور ورمز المصادقة.
+            سيتوقف الدخول بحساب Google.
+          </p>
+        )}
         {uri && (
           <>
             <p>أدخل المفتاح في تطبيق المصادقة واحفظ رموز الاسترداد بسرية.</p>
@@ -993,6 +1032,16 @@ export default function Account({
           >
             العودة إلى ملف {contextUser.name} <ArrowLeft />
           </a>
+        )}
+      {panel === "profile" &&
+        !staff &&
+        s.google?.enabled &&
+        !u.permissions?.length && (
+          <GoogleLink
+            google={s.google}
+            email={u.email}
+            {...{ task, busy, params }}
+          />
         )}
       {panel === "services" && <Services {...{ s, params, task, act, busy }} />}
       {root && panel === "company" && (

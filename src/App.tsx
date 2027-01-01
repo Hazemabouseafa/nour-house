@@ -721,7 +721,7 @@ function Home({
               "security",
               "otp",
               "consent",
-            ].includes(panel)
+            ].includes(panel) || s?.google?.setup
               ? "narrow"
               : "")
           }
@@ -1035,7 +1035,7 @@ function Home({
           )}
         </main>
       )}{" "}
-      {!["login", "register", "otp"].includes(panel) && (
+      {!s?.google?.setup && !["login", "register", "otp"].includes(panel) && (
         <PublicTabs section={panel || section} signed={!!me} />
       )}
       {homepage ? (

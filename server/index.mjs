@@ -1,3 +1,11 @@
+import {
+  googleCallback,
+  duringGoogleCallback,
+  googleProfile,
+  googleStart,
+  googleLink,
+  beginGoogle,
+} from "./google.mjs";
 import { registration, phoneLogin, limiter } from "./mobile.mjs";
 import { can } from "../src/permissions.js";
 import { isIP } from "node:net";
@@ -25,6 +33,8 @@ import {
   storageReady,
   countView,
   secureRoleChange,
+  googleEnabled,
+  googleState,
   loginEmail,
   syncPhone,
 } from "./store.mjs";
@@ -194,6 +204,11 @@ const server = createServer(async (req, res) => {
           twoFactorRedirect: !!result.twoFactorRedirect,
         });
       }
+      if (googleEnabled && path === googleCallback && req.method === "GET") {
+        limit("google-return:" + ip, 60, 60000);
+        res.setHeader("Referrer-Policy", "no-referrer");
+        return await duringGoogleCallback.run(true, () => routeAuth(req, res));
+      }
       if (path.startsWith("/api/auth/")) {
         if (!demo && path === "/api/auth/sign-in/email") {
           limit("login:" + ip, 25, 60000);
@@ -242,7 +257,72 @@ const server = createServer(async (req, res) => {
         return send({ ok: response.ok }, response.status);
       }
       const session = await getSession(req);
-      if (path === "/api/state" && req.method === "GET")
+      if (
+        googleEnabled &&
+        path.startsWith("/api/google/") &&
+        req.method === "POST"
+      ) {
+        const headers = fromNodeHeaders(req.headers);
+        const data = JSON.parse(await input(req, 2048));
+        if (path === "/api/google/start" || path === "/api/google/link") {
+          const link = path === "/api/google/link";
+          limit("google-start:" + ip, 20, 60000);
+          const parsed = (link ? googleLink : googleStart).safeParse(data);
+          check(parsed.success, "راجع البيانات وحاول مرة أخرى");
+          if (link) {
+            check(
+              session && !session.user.twoFactorEnabled,
+              "استخدم البريد وكلمة المرور لهذا الحساب",
+            );
+            limit("google-link:" + session.user.id, 5, 300000);
+            await run(session, (_, u) =>
+              check(
+                u &&
+                  ["owner", "buyer"].includes(u.role) &&
+                  !u.permissions?.length,
+              ),
+            );
+          } else check(!session, "سجّل الخروج من حسابك الحالي أولًا.");
+          const { url, cookies } = await beginGoogle({
+            auth,
+            headers,
+            origin,
+            link,
+            id: parsed.data.unit,
+            password: parsed.data.password,
+          });
+          res.setHeader("Set-Cookie", cookies);
+          return send({ url });
+        }
+        if (path === "/api/google/complete") {
+          check(session);
+          const parsed = googleProfile.safeParse(data);
+          check(parsed.success, "راجع الاسم ورقم الموبايل المصري ونوع الحساب");
+          await run(session, (_, u) => check(u), true, undefined, parsed.data);
+          return send({ ok: true });
+        }
+        if (path === "/api/google/password") {
+          check(session && !session.user.twoFactorEnabled);
+          const state = await googleState(session);
+          check(state.linked && !state.hasPassword && !state.setup);
+          check(
+            typeof data.password === "string" &&
+              data.password.length >= 10 &&
+              data.password.length <= 128,
+            "استخدم كلمة مرور من ١٠ إلى ١٢٨ حرفًا",
+          );
+          const response = await auth.api.setPassword({
+            headers,
+            body: { newPassword: data.password },
+            asResponse: true,
+          });
+          check(response.ok, "سجّل الدخول مرة أخرى قبل تعيين كلمة المرور.");
+          return send({ ok: true });
+        }
+        return send({}, 404);
+      }
+      if (path === "/api/state" && req.method === "GET") {
+        const google = await googleState(session);
         return send(
           await run(
             session,
@@ -253,11 +333,13 @@ const server = createServer(async (req, res) => {
               pushKey,
               policyUrl: demo ? null : process.env.PRIVACY_URL || null,
               uploadsEnabled: demo || process.env.UPLOADS_ENABLED === "1",
+              google,
               needsProfile: !!session && !u,
             }),
             false,
           ),
         );
+      }
       if (path === "/api/push" && req.method === "POST") {
         check(session && pushKey);
         const body = JSON.parse(await input(req, 4096));

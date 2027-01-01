@@ -14,7 +14,7 @@ COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/package.json ./
 COPY --from=build /app/src/catalog.js /app/src/permissions.js /app/src/egypt.json ./src/
-COPY --from=build /app/server/mobile.mjs /app/server/company.mjs /app/server/acceptance.mjs /app/server/messaging.mjs /app/server/config.mjs /app/server/cms.mjs /app/server/store.mjs /app/server/index.mjs /app/server/domain.mjs /app/server/scan.mjs ./server/
+COPY --from=build /app/server/google.mjs /app/server/mobile.mjs /app/server/company.mjs /app/server/acceptance.mjs /app/server/messaging.mjs /app/server/config.mjs /app/server/cms.mjs /app/server/store.mjs /app/server/index.mjs /app/server/domain.mjs /app/server/scan.mjs ./server/
 RUN mkdir -p /app/.private/main && chown -R node:node /app/.private && chmod 700 /app/.private/main
 USER node
 EXPOSE 4280
